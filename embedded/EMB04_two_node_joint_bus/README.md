@@ -1,11 +1,11 @@
-# EMB12: Firmware Test Rig: host unit tests plus Renode Robot tests that run on every code push
+# EMB04: Two-Node Joint Bus: a controller node and a sensor node trading position and torque over CAN FD (Controller Area Network flexible data rate)
 
 | Field | Value |
 |---|---|
-| Plan week | 13 |
+| Plan week | 4 |
 | Language | C++17 (arm-none-eabi-g++ on target, g++ on host) |
-| Runs on | Renode, host |
-| Done when | Runs on every push |
+| Runs on | Renode multi-node |
+| Done when | Bus load and latency measured |
 
 ## Rules
 

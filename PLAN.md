@@ -18,11 +18,15 @@ How this repository maps to the 26-week robotics preparation plan (workbook: Rob
 |---|---|---|---|---|
 | `labs/` | 77 daily labs (not yet inside the 483.6 hour plan) | C01 to X04 | unchanged | graded Colab notebooks |
 | `sprint/` | Section 3 sprint labs | S1 to S17 | S01 to S17 | spec and stubs; you build from scratch |
-| `embedded/` | Section 2 embedded mini projects | E1 to E18 | EMB01 to EMB18 | spec only |
+| `embedded/` | Section 2 embedded mini projects (robotics only) | E1 to E8 | EMB01 to EMB08 | spec only |
 | `capstones/` | Section 1 robot projects | R1 to R14 | CAP01 to CAP14 | spec only |
 | `drills/` | 65 minute daily block | none | none | log only |
 
 Folder IDs differ from workbook IDs on purpose: the daily labs already use the IDs E01 and R01 to R08, so the plan items use the prefixes `EMB` and `CAP`.
+
+## Cut from the plan
+
+The classical embedded mini projects that do not feed a robot (interrupt stopwatch, crash reporter, SPI flash logger, Pathfinder RTOS replica, secure bootloader, firmware test rig, code standards audit, lock-free queue, battery sensor node, mini Linux image) are not in this repository. The daily labs C07, R02, RS01 to RS04 still teach their concepts.
 
 ## Backburner
 

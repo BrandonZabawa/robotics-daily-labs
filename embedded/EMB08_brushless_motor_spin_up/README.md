@@ -1,11 +1,11 @@
-# EMB08: Pathfinder Bug Replica: an RTOS with three tasks that reproduces the priority inversion bug from the 1997 Mars Pathfinder mission, then fixes it
+# EMB08: Brushless Motor Spin-Up: a real brushless motor started with Hall sensors, with dead time captured
 
 | Field | Value |
 |---|---|
-| Plan week | 9 |
+| Plan week | 8 |
 | Language | C++17 (arm-none-eabi-g++ on target, g++ on host) |
-| Runs on | Renode |
-| Done when | Inversion time measured before and after |
+| Runs on | Real hardware |
+| Done when | Spins and dead time captured |
 
 ## Rules
 

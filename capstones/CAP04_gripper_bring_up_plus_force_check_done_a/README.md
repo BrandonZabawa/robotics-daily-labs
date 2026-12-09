@@ -1,11 +1,11 @@
-# EMB11: Secure Bootloader: boots only signed firmware and refuses tampered or older images
+# CAP04 (workbook R4): Capstone 4: Gripper Bring-Up plus Force Check, done as Gambit's chess-piece gripper
 
 | Field | Value |
 |---|---|
-| Plan week | 12 |
-| Language | C++17 (arm-none-eabi-g++ on target, g++ on host) |
-| Runs on | Renode |
-| Done when | Rejects 10 of 10 tampered images |
+| Plan week | 7 |
+| Language | C++17 or Python 3 |
+| Runs on | Real SO-ARM101 |
+| Done when | Gripper effort logged per chess piece type, plus drop-test failure rate |
 
 ## Rules
 

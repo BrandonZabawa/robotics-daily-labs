@@ -1,11 +1,11 @@
-# EMB14: Lock-Free Sensor Queue: a single-producer, single-consumer C++ queue between an interrupt and a task
+# EMB03: Motion Sensor Reader: an inertial sensor read over your own I2C driver
 
 | Field | Value |
 |---|---|
-| Plan week | 15 |
+| Plan week | 3 |
 | Language | C++17 (arm-none-eabi-g++ on target, g++ on host) |
-| Runs on | Host |
-| Done when | Clean under the thread sanitizer |
+| Runs on | Renode or breakout board |
+| Done when | 1 kHz sample stream |
 
 ## Rules
 

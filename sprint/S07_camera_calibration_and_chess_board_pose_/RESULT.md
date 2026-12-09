@@ -1,4 +1,4 @@
-# EMB12 result
+# S7 result
 
 Command:
 

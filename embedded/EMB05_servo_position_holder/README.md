@@ -1,11 +1,11 @@
-# EMB04: Crash Reporter: a watchdog plus a hard fault handler that prints the registers and the reset cause
+# EMB05: Servo Position Holder: a 1 kHz PID controller holding a simulated motor at a target angle
 
 | Field | Value |
 |---|---|
 | Plan week | 5 |
 | Language | C++17 (arm-none-eabi-g++ on target, g++ on host) |
 | Runs on | Renode |
-| Done when | 5 injected crashes each diagnosed |
+| Done when | Timing jitter and overshoot recorded |
 
 ## Rules
 

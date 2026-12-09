@@ -1,11 +1,11 @@
-# EMB17: Battery Sensor Node: sleeps between samples, then compares your battery-life estimate to measured current
+# EMB02: Sensor Data Logger: streams samples to a PC through a direct memory access ring buffer
 
 | Field | Value |
 |---|---|
-| Plan week | 18 |
+| Plan week | 2 |
 | Language | C++17 (arm-none-eabi-g++ on target, g++ on host) |
-| Runs on | Real hardware plus a current meter |
-| Done when | Estimated against measured sleep current |
+| Runs on | Renode |
+| Done when | Zero dropped bytes over 10 minutes |
 
 ## Rules
 

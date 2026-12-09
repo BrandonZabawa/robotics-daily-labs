@@ -1,8 +1,8 @@
-# EMB10: Tilt Estimator: gyro and accelerometer fused, first with a complementary filter, then a Kalman filter
+# EMB06: Tilt Estimator: gyro and accelerometer fused, first with a complementary filter, then a Kalman filter
 
 | Field | Value |
 |---|---|
-| Plan week | 11 |
+| Plan week | 6 |
 | Language | C++17 (arm-none-eabi-g++ on target, g++ on host) |
 | Runs on | Renode |
 | Done when | Error against ground truth reported |

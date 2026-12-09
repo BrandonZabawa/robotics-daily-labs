@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Plan week | 2 |
+| Plan week | 1 |
 | Language | C++17 (arm-none-eabi-g++ on target, g++ on host) |
 | Runs on | Renode |
 | Done when | Blinks and prints |

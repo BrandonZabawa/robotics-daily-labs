@@ -1,11 +1,11 @@
-# EMB05: SPI Flash Logger: writes and reads an external flash chip through your own SPI and UART drivers
+# EMB07: Simulated Motor Current Controller: field-oriented control (Clarke and Park transforms) of a simulated brushless motor
 
 | Field | Value |
 |---|---|
-| Plan week | 6 |
+| Plan week | 7 |
 | Language | C++17 (arm-none-eabi-g++ on target, g++ on host) |
-| Runs on | Renode, plus logic analyzer |
-| Done when | Waveform matches the datasheet |
+| Runs on | Host, then Renode |
+| Done when | Current-loop step response measured |
 
 ## Rules
 
