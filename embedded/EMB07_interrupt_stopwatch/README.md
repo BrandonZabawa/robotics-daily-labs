@@ -1,11 +1,11 @@
-# EMB05: Servo Position Holder: a 1 kHz PID controller holding a simulated motor at a target angle
+# EMB07: Interrupt Stopwatch: button presses at different interrupt priorities, timestamped by a hardware timer
 
 | Field | Value |
 |---|---|
-| Plan week | 5 |
+| Plan week | 7 |
 | Language | C++17 (arm-none-eabi-g++ on target, g++ on host) |
 | Runs on | Renode |
-| Done when | Timing jitter and overshoot recorded |
+| Done when | Worst-case latency in clock cycles |
 
 ## Rules
 

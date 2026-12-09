@@ -1,11 +1,11 @@
-# EMB07: Simulated Motor Current Controller: field-oriented control (Clarke and Park transforms) of a simulated brushless motor
+# EMB05: Pathfinder Bug Replica: an RTOS with three tasks that reproduces the priority inversion bug from the 1997 Mars Pathfinder mission, then fixes it
 
 | Field | Value |
 |---|---|
-| Plan week | 7 |
+| Plan week | 5 |
 | Language | C++17 (arm-none-eabi-g++ on target, g++ on host) |
-| Runs on | Host, then Renode |
-| Done when | Current-loop step response measured |
+| Runs on | Renode |
+| Done when | Inversion time measured before and after |
 
 ## Rules
 

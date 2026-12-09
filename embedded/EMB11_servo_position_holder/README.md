@@ -1,11 +1,11 @@
-# EMB08: Brushless Motor Spin-Up: a real brushless motor started with Hall sensors, with dead time captured
+# EMB11: Servo Position Holder: a 1 kHz PID controller holding a simulated motor at a target angle
 
 | Field | Value |
 |---|---|
-| Plan week | 8 |
+| Plan week | 11 |
 | Language | C++17 (arm-none-eabi-g++ on target, g++ on host) |
-| Runs on | Real hardware |
-| Done when | Spins and dead time captured |
+| Runs on | Renode |
+| Done when | Timing jitter and overshoot recorded |
 
 ## Rules
 

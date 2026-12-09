@@ -1,11 +1,11 @@
-# EMB06: Tilt Estimator: gyro and accelerometer fused, first with a complementary filter, then a Kalman filter
+# EMB21: Mini Linux Board Image: a Linux image for a virtual board with a custom sensor driver
 
 | Field | Value |
 |---|---|
-| Plan week | 6 |
+| Plan week | 21 |
 | Language | C++17 (arm-none-eabi-g++ on target, g++ on host) |
-| Runs on | Renode |
-| Done when | Error against ground truth reported |
+| Runs on | QEMU |
+| Done when | Boots and the driver passes its test |
 
 ## Rules
 

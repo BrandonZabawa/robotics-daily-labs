@@ -1,11 +1,11 @@
-# EMB02: Sensor Data Logger: streams samples to a PC through a direct memory access ring buffer
+# EMB12: Simulated Motor Current Controller: field-oriented control (Clarke and Park transforms) of a simulated brushless motor
 
 | Field | Value |
 |---|---|
-| Plan week | 2 |
+| Plan week | 12 |
 | Language | C++17 (arm-none-eabi-g++ on target, g++ on host) |
-| Runs on | Renode |
-| Done when | Zero dropped bytes over 10 minutes |
+| Runs on | Host, then Renode |
+| Done when | Current-loop step response measured |
 
 ## Rules
 

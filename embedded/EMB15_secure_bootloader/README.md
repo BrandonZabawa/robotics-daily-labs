@@ -1,11 +1,11 @@
-# EMB03: Motion Sensor Reader: an inertial sensor read over your own I2C driver
+# EMB15: Secure Bootloader: boots only signed firmware and refuses tampered or older images
 
 | Field | Value |
 |---|---|
-| Plan week | 3 |
+| Plan week | 15 |
 | Language | C++17 (arm-none-eabi-g++ on target, g++ on host) |
-| Runs on | Renode or breakout board |
-| Done when | 1 kHz sample stream |
+| Runs on | Renode |
+| Done when | Rejects 10 of 10 tampered images |
 
 ## Rules
 
