@@ -17,7 +17,7 @@ How this repository maps to the 26-week robotics preparation plan (workbook: Rob
 | Folder | Plan rows | Workbook ID | Folder ID | Contents |
 |---|---|---|---|---|
 | `labs/` | 77 daily labs (not yet inside the 483.6 hour plan) | C01 to X04 | unchanged | graded Colab notebooks |
-| `sprint/` | Section 3 sprint labs | S1 to S17 | S01 to S17 | spec and stubs; you build from scratch |
+| `sprint/` | Section 3 AI and middle-layer labs | S1 to S20 | S01 to S20 | spec and stubs; you build from scratch (S04 has Python and C++ skeletons) |
 | `embedded/` | Section 2 embedded mini projects (RoboCloud Hub phase 2 embedded lessons plus deeper material) | E1 to E21 | EMB01 to EMB21 | spec only |
 | `capstones/` | Section 1 robot projects | R1 to R14 | CAP01 to CAP14 | spec only |
 | `drills/` | 65 minute daily block | none | none | log only |
@@ -27,6 +27,29 @@ Folder IDs differ from workbook IDs on purpose: the daily labs already use the I
 ## Embedded coverage of the RoboCloud Hub embedded course
 
 EMB01 microcontrollers; EMB02 to EMB04 protocols (I2C, SPI, CAN FD); EMB05 and EMB06 real-time operating system and concurrency; EMB07 and EMB08 interrupts and direct memory access; EMB09 power management; EMB10 wireless telemetry; EMB11 to EMB13 motor drivers; EMB14 sensor fusion; EMB15 bootloaders; EMB16 to EMB19 debugging and the controller board capstone; EMB20 micro-ROS; EMB21 embedded Linux image. Logic analyzer work is inside EMB03, EMB04 and EMB13.
+
+## AI and middle-layer coverage (RoboCloud Hub phases 1 to 4)
+
+Do the daily labs first as the guided pass, then build the sprint lab from scratch, then the capstone uses it.
+
+| Site topic | Daily labs (guided) | Sprint lab | Capstone |
+|---|---|---|---|
+| Math and coordinate frames | E01 | S01 | |
+| ROS 2 fundamentals, launch, actions, tf2 | ROS01 to ROS07, ROS09 | S10 (clean-container bring-up) | CAP01 |
+| Simulation and URDF | ROS05 | S05 | CAP02 |
+| Kinematics and dynamics | P01 | S06, S18 | CAP03 |
+| Computer vision and calibration | E06, E07 | S04, S07, S19 | CAP03, CAP04 |
+| Sensor fusion and state estimation | E02 to E05 | S08, S11 | |
+| SLAM and navigation | E08, E09, P02 | S02, S12, S16 | CAP02 |
+| Manipulation and planning | P01, P03, ROS08 | S13 | CAP03, CAP04 |
+| Control | M03, M04, P04, ROS10 | S14 | |
+| Reinforcement and imitation learning | P05, P06 | S09, S20 | CAP05 |
+| Robot foundation models | P05, X01 to X04 | S15 | |
+| World models | none | none | CAP06 |
+| Testing, safety and deployment | RS06, RS07, ROS09 | S03, S10, S16, S17 | |
+| Neuromorphic and event cameras | none | none | skipped |
+
+Known gaps: no daily lab covers diffusion policy, ACT, vision-language-action models or world models (RoboCloud lessons and the capstones only). Neuromorphic vision is out of the plan.
 
 ## Backburner
 
