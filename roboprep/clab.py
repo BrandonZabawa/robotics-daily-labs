@@ -1,6 +1,7 @@
-"""C helpers: compile your files with a hidden test harness, run, and parse PASS/FAIL lines.
+"""C++ helpers: compile your .cpp files with a hidden test harness, run, and parse PASS/FAIL lines.
 
-Also installs the Arm bare-metal toolchain and QEMU for the Cortex-M labs.
+Robotics code here is C++ or Python only (a .c file is refused). Also installs the Arm bare-metal toolchain and QEMU
+for the Cortex-M labs, built with arm-none-eabi-g++ (no exceptions, no RTTI, no standard library).
 """
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ import shutil
 import subprocess
 
 from .core import ROOT, IN_COLAB
+from .cbind import refuse_c
 
 CDIR = ROOT / "roboprep" / "c"
 TESTS = ROOT / "roboprep" / "checks" / "c"
@@ -38,12 +40,13 @@ class CResult:
 
 def run_ctest(sources, test_file: str, flags: str = "", sanitize: bool = True, timeout: int = 30,
               extra_sources=(), run_args: str = "") -> CResult:
-    """Compile your sources plus roboprep/checks/c/<test_file>, run, collect PASS/FAIL lines."""
+    """Compile your .cpp sources plus roboprep/checks/c/<test_file>, run, collect PASS/FAIL lines."""
+    refuse_c(sources)
     srcs = " ".join(str(pathlib.Path(s).resolve()) for s in sources)
     extra = " ".join(str(TESTS / s) for s in extra_sources)
     san = "-fsanitize=address,undefined -fno-sanitize-recover=undefined" if sanitize else ""
     exe = pathlib.Path("ctest_bin").resolve()
-    cmd = (f"gcc -std=c11 -O1 -g -Wall -Wextra {san} -I{CDIR} -I. {flags} "
+    cmd = (f"g++ -std=gnu++17 -O1 -g -Wall -Wextra {san} -I{CDIR} -I. {flags} "
            f"{srcs} {extra} {TESTS / test_file} -o {exe} -lm -lpthread")
     r = sh(cmd)
     if r.returncode != 0:
@@ -62,8 +65,9 @@ def run_ctest(sources, test_file: str, flags: str = "", sanitize: bool = True, t
 
 def compile_run(source: str, flags: str = "-O2", args: str = "", timeout: int = 60) -> str:
     """Compile one file and return its stdout (for experiments, not grading)."""
+    refuse_c([source])
     exe = pathlib.Path(source).with_suffix("").resolve()
-    r = sh(f"gcc -std=c11 -Wall -Wextra {flags} -I{CDIR} {source} -o {exe} -lm -lpthread")
+    r = sh(f"g++ -std=gnu++17 -Wall -Wextra {flags} -I{CDIR} {source} -o {exe} -lm -lpthread")
     if r.returncode != 0:
         raise RuntimeError(r.stderr)
     return sh(f"{exe} {args}", timeout=timeout).stdout
@@ -81,12 +85,14 @@ def ensure_arm():
         raise RuntimeError("apt install failed; see /tmp/arm_apt.log")
 
 
-ARM_FLAGS = "-mcpu=cortex-m3 -mthumb -O1 -g -ffreestanding -nostdlib -fno-tree-loop-distribute-patterns -Wall"
+ARM_FLAGS = ("-std=gnu++17 -mcpu=cortex-m3 -mthumb -O1 -g -ffreestanding -nostdlib -fno-exceptions -fno-rtti "
+             "-fno-threadsafe-statics -fno-tree-loop-distribute-patterns -Wall")
 
 
 def arm_build(sources, linker_script: str, out: str = "fw.elf", flags: str = "") -> str:
     ensure_arm()
-    r = sh(f"arm-none-eabi-gcc {ARM_FLAGS} {flags} -I{CDIR} -T {linker_script} {' '.join(sources)} "
+    refuse_c(sources)
+    r = sh(f"arm-none-eabi-g++ {ARM_FLAGS} {flags} -I{CDIR} -T {linker_script} {' '.join(sources)} "
            f"-Wl,-Map={out}.map -o {out}")
     if r.returncode != 0:
         raise AssertionError("arm build failed:\n" + r.stderr[-1500:])

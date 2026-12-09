@@ -12,4 +12,4 @@ HINTS = {"patterns": "Pool: each free block's first word stores the next free po
 
 
 def check_patterns():
-    clab.run_ctest(["patterns.c"], "c08_patterns_test.c").require(11)
+    clab.run_ctest(["patterns.cpp"], "c08_patterns_test.cpp").require(11)

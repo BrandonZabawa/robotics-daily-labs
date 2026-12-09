@@ -4,35 +4,35 @@ Every concept from the Skill Hub tab of the prep sheet (plus the added ROS 2 tra
 
 | Concept | Skill Hub layer | Math or Concept | Lab |
 |---|---|---|---|
-| Bit mask and shift | C and bare-metal | Math | C01 |
-| Read-modify-write | C and bare-metal | Concept | C01 |
-| Timer prescaler and auto-reload | C and bare-metal | Math | C03 |
-| Integer promotion and usual arithmetic conversions | C and bare-metal | Concept | C02 |
-| Signed overflow | C and bare-metal | Concept | C02 |
-| Undefined, unspecified and implementation-defined behavior | C and bare-metal | Concept | C02 |
-| Saturating arithmetic | C and bare-metal | Math | C02 |
-| Q15 fixed-point multiply | C and bare-metal | Math | C03 |
-| Struct padding and alignment | C and bare-metal | Concept | C04 |
-| Endianness and serialization | C and bare-metal | Concept | C04 |
-| Strict aliasing | C and bare-metal | Concept | C04 |
-| Memory-mapped registers | C and bare-metal | Concept | C01 |
-| volatile | C and bare-metal | Concept | C01 |
-| Atomic set and reset registers | C and bare-metal | Concept | C01 |
-| Clock gating | C and bare-metal | Concept | C05 |
-| Debouncing | C and bare-metal | Concept | C08 |
-| Linker script sections | C and bare-metal | Concept | C05 |
-| Load versus run address | C and bare-metal | Concept | C05 |
-| Reset sequence and vector table | C and bare-metal | Concept | C05 |
-| Stack and heap layout | C and bare-metal | Concept | C05 |
-| Race condition and atomicity | C and bare-metal | Concept | C07 |
-| Memory barrier and compiler reordering | C and bare-metal | Concept | C07 |
-| Lock-free single-producer single-consumer queue | C and bare-metal | Concept | C07 |
-| Exception entry and stacking | C and bare-metal | Concept | C06 |
-| EXC_RETURN | C and bare-metal | Concept | C06 |
-| Fault status registers | C and bare-metal | Concept | C06 |
-| Wraparound-safe time comparison | C and bare-metal | Math | C08 |
-| Fixed-block memory pool | C and bare-metal | Concept | C08 |
-| Stack overflow detection | C and bare-metal | Concept | C08 |
+| Bit mask and shift | C++ and bare-metal | Math | C01 |
+| Read-modify-write | C++ and bare-metal | Concept | C01 |
+| Timer prescaler and auto-reload | C++ and bare-metal | Math | C03 |
+| Integer promotion and usual arithmetic conversions | C++ and bare-metal | Concept | C02 |
+| Signed overflow | C++ and bare-metal | Concept | C02 |
+| Undefined, unspecified and implementation-defined behavior | C++ and bare-metal | Concept | C02 |
+| Saturating arithmetic | C++ and bare-metal | Math | C02 |
+| Q15 fixed-point multiply | C++ and bare-metal | Math | C03 |
+| Struct padding and alignment | C++ and bare-metal | Concept | C04 |
+| Endianness and serialization | C++ and bare-metal | Concept | C04 |
+| Strict aliasing | C++ and bare-metal | Concept | C04 |
+| Memory-mapped registers | C++ and bare-metal | Concept | C01 |
+| volatile | C++ and bare-metal | Concept | C01 |
+| Atomic set and reset registers | C++ and bare-metal | Concept | C01 |
+| Clock gating | C++ and bare-metal | Concept | C05 |
+| Debouncing | C++ and bare-metal | Concept | C08 |
+| Linker script sections | C++ and bare-metal | Concept | C05 |
+| Load versus run address | C++ and bare-metal | Concept | C05 |
+| Reset sequence and vector table | C++ and bare-metal | Concept | C05 |
+| Stack and heap layout | C++ and bare-metal | Concept | C05 |
+| Race condition and atomicity | C++ and bare-metal | Concept | C07 |
+| Memory barrier and compiler reordering | C++ and bare-metal | Concept | C07 |
+| Lock-free single-producer single-consumer queue | C++ and bare-metal | Concept | C07 |
+| Exception entry and stacking | C++ and bare-metal | Concept | C06 |
+| EXC_RETURN | C++ and bare-metal | Concept | C06 |
+| Fault status registers | C++ and bare-metal | Concept | C06 |
+| Wraparound-safe time comparison | C++ and bare-metal | Math | C08 |
+| Fixed-block memory pool | C++ and bare-metal | Concept | C08 |
+| Stack overflow detection | C++ and bare-metal | Concept | C08 |
 | Cyclic redundancy check | Drivers and protocols | Math | D01 |
 | Streaming frame parser | Drivers and protocols | Concept | D02 |
 | Consistent Overhead Byte Stuffing | Drivers and protocols | Concept | D02 |

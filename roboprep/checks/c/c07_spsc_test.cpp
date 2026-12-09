@@ -4,6 +4,7 @@
 #include "spsc.h"
 
 static spsc_t q;
+static void reset_q() { q.head.store(0); q.tail.store(0); }
 #define COUNT 1000000u
 static int bad_order = 0;
 
@@ -25,7 +26,7 @@ static void *consumer(void *a) {
 
 int main(void) {
     uint32_t v = 0;
-    memset(&q, 0, sizeof q);
+    reset_q();
     CHECK("pop on empty fails", !spsc_pop(&q, &v));
     int ok = 1;
     for (uint32_t i = 0; i < QCAP; i++) ok &= spsc_push(&q, i * 3u);
@@ -35,7 +36,7 @@ int main(void) {
     for (uint32_t i = 0; i < QCAP; i++) ok &= spsc_pop(&q, &v) && v == i * 3u;
     CHECK("FIFO order", ok && !spsc_pop(&q, &v));
     if (ct_fails) { CHECK("stress test skipped until the basics pass", 0); CT_DONE(); }
-    memset(&q, 0, sizeof q);
+    reset_q();
     pthread_t p, c;
     pthread_create(&c, 0, consumer, 0);
     pthread_create(&p, 0, producer, 0);

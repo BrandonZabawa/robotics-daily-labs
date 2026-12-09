@@ -16,17 +16,17 @@ HINTS = {
 
 
 def check_module():
-    clab.run_ctest(["motor.c"], "rs01_motor_test.c").require(6)
+    clab.run_ctest(["motor.cpp"], "rs01_motor_test.cpp").require(6)
 
 
 def check_tests():
-    r = clab.sh("rm -f *.gcda *.gcno; gcc --coverage -O0 -c motor.c test_motor.c && gcc --coverage motor.o test_motor.o -o t_motor "
-                "&& ./t_motor; echo EXIT=$?; gcov -n motor.c")
+    r = clab.sh("rm -f *.gcda *.gcno; g++ --coverage -O0 -c motor.cpp test_motor.cpp && g++ --coverage motor.o test_motor.o -o t_motor "
+                "&& ./t_motor; echo EXIT=$?; gcov -n motor.cpp")
     out = r.stdout + r.stderr
     assert "ALL TESTS PASSED" in out and "EXIT=0" in out, "your tests fail or did not run:\n" + out[-600:]
-    m = re.search(r"File 'motor\.c'\s*\nLines executed:([\d.]+)% of (\d+)", out)
-    assert m, "no coverage report for motor.c"
+    m = re.search(r"File 'motor\.cpp'\s*\nLines executed:([\d.]+)% of (\d+)", out)
+    assert m, "no coverage report for motor.cpp"
     cov = float(m.group(1))
-    assert cov >= 90.0, f"line coverage of motor.c is {cov}%, need 90%"
-    n_expect = open("test_motor.c").read().count("EXPECT(") - 1
+    assert cov >= 90.0, f"line coverage of motor.cpp is {cov}%, need 90%"
+    n_expect = open("test_motor.cpp").read().count("EXPECT(") - 1
     assert n_expect >= 5, f"only {n_expect} EXPECT checks; write at least 5"

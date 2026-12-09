@@ -1,6 +1,9 @@
 #include <stdlib.h>
 #include <string.h>
+#include <initializer_list>
 #include "ctest.h"
+/* a temporary byte array that lives until the end of the full expression (C++ has no compound literals) */
+#define BYTES(...) (std::initializer_list<uint8_t>{__VA_ARGS__}).begin()
 #include "proto.h"
 
 static int enc_eq(const uint8_t *in, size_t n, const uint8_t *exp, size_t m) {
@@ -19,12 +22,12 @@ static int roundtrip(const uint8_t *in, size_t n) {
 }
 
 static void test_cobs(void) {
-    CHECK("00", enc_eq((uint8_t[]){0x00}, 1, (uint8_t[]){1, 1}, 2));
-    CHECK("00 00", enc_eq((uint8_t[]){0, 0}, 2, (uint8_t[]){1, 1, 1}, 3));
-    CHECK("00 11 00", enc_eq((uint8_t[]){0, 0x11, 0}, 3, (uint8_t[]){1, 2, 0x11, 1}, 4));
-    CHECK("11 22 00 33", enc_eq((uint8_t[]){0x11, 0x22, 0, 0x33}, 4, (uint8_t[]){3, 0x11, 0x22, 2, 0x33}, 5));
-    CHECK("11 22 33 44", enc_eq((uint8_t[]){0x11, 0x22, 0x33, 0x44}, 4, (uint8_t[]){5, 0x11, 0x22, 0x33, 0x44}, 5));
-    CHECK("11 00 00 00", enc_eq((uint8_t[]){0x11, 0, 0, 0}, 4, (uint8_t[]){2, 0x11, 1, 1, 1}, 5));
+    CHECK("00", enc_eq(BYTES(0x00), 1, BYTES(1, 1), 2));
+    CHECK("00 00", enc_eq(BYTES(0, 0), 2, BYTES(1, 1, 1), 3));
+    CHECK("00 11 00", enc_eq(BYTES(0, 0x11, 0), 3, BYTES(1, 2, 0x11, 1), 4));
+    CHECK("11 22 00 33", enc_eq(BYTES(0x11, 0x22, 0, 0x33), 4, BYTES(3, 0x11, 0x22, 2, 0x33), 5));
+    CHECK("11 22 33 44", enc_eq(BYTES(0x11, 0x22, 0x33, 0x44), 4, BYTES(5, 0x11, 0x22, 0x33, 0x44), 5));
+    CHECK("11 00 00 00", enc_eq(BYTES(0x11, 0, 0, 0), 4, BYTES(2, 0x11, 1, 1, 1), 5));
     uint8_t big[300];
     for (int i = 0; i < 300; i++) big[i] = (uint8_t)(i % 255 + 1);
     CHECK("254 non-zero bytes round trip", roundtrip(big, 254));
@@ -37,7 +40,7 @@ static void test_cobs(void) {
         ok &= roundtrip(big, n);
     }
     CHECK("200 random messages round trip", ok);
-    CHECK("decode rejects embedded zero", cobs_decode((uint8_t[]){3, 0x11, 0x00}, 3, big) == 0);
+    CHECK("decode rejects embedded zero", cobs_decode(BYTES(3, 0x11, 0x00), 3, big) == 0);
 }
 
 static size_t make_frame(const uint8_t *pl, size_t n, uint8_t *wire) {
@@ -87,8 +90,8 @@ static void test_dispatch(void) {
     handle_payload(&d, mv, sizeof mv);
     CHECK_EQ("duplicate MOVE_BY detected", handle_payload(&d, mv, sizeof mv), RESP_DUP);
     CHECK_EQ("moved only once", d.position, 1010);
-    CHECK_EQ("unknown command", handle_payload(&d, (uint8_t[]){0x7F, 3}, 2), RESP_UNKNOWN);
-    CHECK_EQ("wrong length", handle_payload(&d, (uint8_t[]){0x01, 4, 1, 2}, 4), RESP_BADLEN);
+    CHECK_EQ("unknown command", handle_payload(&d, BYTES(0x7F, 3), 2), RESP_UNKNOWN);
+    CHECK_EQ("wrong length", handle_payload(&d, BYTES(0x01, 4, 1, 2), 4), RESP_BADLEN);
     const uint8_t neg[] = {0x02, 5, 0xF6, 0xFF, 0xFF, 0xFF};      /* MOVE_BY -10 */
     handle_payload(&d, neg, sizeof neg);
     CHECK("negative move and executed count", d.position == 1000 && d.executed == 3);

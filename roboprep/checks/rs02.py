@@ -27,10 +27,10 @@ static void test_stays_faulted(void) { }
 
 
 def check_misra():
-    out = clab.sh("cppcheck -q --addon=misra --enable=style filter.c 2>&1").stdout
+    out = clab.sh("cppcheck -q --addon=misra --enable=style filter.cpp 2>&1").stdout
     found = set(re.findall(r"misra-c2012-([0-9.]+)", out)) & GRADED
     assert not found, "still violates MISRA rules: " + ", ".join(sorted(found))
-    clab.run_ctest(["filter.c"], "rs02_filter_test.c").require(5)
+    clab.run_ctest(["filter.cpp"], "rs02_filter_test.cpp").require(5)
 
 
 def check_trace(fn):

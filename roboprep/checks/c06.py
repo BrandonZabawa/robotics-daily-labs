@@ -18,11 +18,11 @@ HINTS = {
 
 
 def check_decode():
-    clab.run_ctest(["decode.c"], "c06_decode_test.c").require(7)
+    clab.run_ctest(["decode.cpp"], "c06_decode_test.cpp").require(7)
 
 
 def check_handler():
-    clab.arm_build([str(CDIR / "cm3_startup.c"), "fault.c", "decode.c", "main.c"], str(CDIR / "cm3.ld"), out="fw.elf")
+    clab.arm_build([str(CDIR / "cm3_startup.cpp"), "fault.cpp", "decode.cpp", "main.cpp"], str(CDIR / "cm3.ld"), out="fw.elf")
     out = clab.qemu_run("fw.elf")
     assert "no fault" not in out, "the divide did not trap"
     nm = clab.arm_tool("arm-none-eabi-nm -S fw.elf")

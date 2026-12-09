@@ -28,7 +28,7 @@ int main(void) {
     for (int i = 0; i < 3; i++) debounce_update(&d, 0);
     CHECK("debounce holds through 3 low samples", d.out == true);
 
-    static _Alignas(8) unsigned char buf[4 * 32];
+    alignas(8) static unsigned char buf[4 * 32];
     Pool p;
     pool_init(&p, buf, 32, 4);
     void *a = pool_alloc(&p), *b = pool_alloc(&p), *c = pool_alloc(&p), *e = pool_alloc(&p);

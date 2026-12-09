@@ -14,7 +14,7 @@ HINTS = {"boot": "`.data : {...} > RAM AT> FLASH` and `_sidata = LOADADDR(.data)
 
 
 def check_boot():
-    clab.arm_build(["startup.c", "main.c"], "link.ld", out="fw.elf")
+    clab.arm_build(["startup.cpp", "main.cpp"], "link.ld", out="fw.elf")
     hdr = clab.arm_tool("arm-none-eabi-objdump -h fw.elf")
     m = re.search(r"\.data\s+([0-9a-f]+)\s+([0-9a-f]+)\s+([0-9a-f]+)", hdr)
     assert m, "no .data section in the image"

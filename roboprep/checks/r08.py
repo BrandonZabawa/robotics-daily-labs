@@ -17,9 +17,9 @@ HINTS = {
 
 
 def check_ticket():
-    r = clab.run_ctest(["ticket.c"], "r08_ticket_test.c", flags="-O2 -fsanitize=thread", sanitize=False, timeout=90)
+    r = clab.run_ctest(["ticket.cpp"], "r08_ticket_test.cpp", flags="-O2 -fsanitize=thread", sanitize=False, timeout=90)
     if "FATAL: ThreadSanitizer" in r.output:
-        r = clab.run_ctest(["ticket.c"], "r08_ticket_test.c", flags="-O2", sanitize=False, timeout=90)
+        r = clab.run_ctest(["ticket.cpp"], "r08_ticket_test.cpp", flags="-O2", sanitize=False, timeout=90)
     if "ThreadSanitizer: data race" in r.output:
         raise AssertionError("data race on the protected counter: check acquire on lock and release on unlock")
     r.require(2)

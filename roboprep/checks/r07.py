@@ -23,7 +23,7 @@ NMI:          0          0          0          0   Non-maskable interrupts
 
 
 def check_padding():
-    clab.run_ctest([], "r07_pad_test.c", flags="-I.", sanitize=False).require(2)
+    clab.run_ctest([], "r07_pad_test.cpp", flags="-I.", sanitize=False).require(2)
 
 
 def check_affinity(mask, parse, irq):

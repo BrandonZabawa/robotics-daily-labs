@@ -36,7 +36,7 @@ def check_crc16(ccitt, modbus):
 
 
 def check_crc32():
-    clab.run_ctest(["crc32.c"], "d01_crc32_test.c").require(3)
+    clab.run_ctest(["crc32.cpp"], "d01_crc32_test.cpp").require(3)
 
 
 def check_baud(fn):

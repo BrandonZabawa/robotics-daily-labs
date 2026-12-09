@@ -1,7 +1,7 @@
 #include <pthread.h>
-#include <stdatomic.h>
+#include <atomic>
 #include "ctest.h"
-typedef struct { atomic_uint next; atomic_uint serving; } ticket_lock_t;
+struct ticket_lock_t { std::atomic<unsigned> next; std::atomic<unsigned> serving; };
 void tl_lock(ticket_lock_t *l);
 void tl_unlock(ticket_lock_t *l);
 
@@ -17,7 +17,7 @@ static void *work(void *a) {
 int main(void) {
     tl_lock(&lock);
     tl_unlock(&lock);
-    CHECK_EQ("lock then unlock advances serving", atomic_load(&lock.serving), 1);
+    CHECK_EQ("lock then unlock advances serving", lock.serving.load(), 1);
     pthread_t t[3];
     for (int i = 0; i < 3; i++) pthread_create(&t[i], 0, work, 0);
     for (int i = 0; i < 3; i++) pthread_join(t[i], 0);

@@ -16,9 +16,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GH_USER, GH_REPO, DAYS_PER_WEEK = "BrandonZabawa", "robotics-daily-labs", 5
-TRACKS = ["C and bare-metal", "Drivers and protocols", "ROS 2", "Control and motion", "Real-time and Linux",
+TRACKS = ["C++ and bare-metal", "Drivers and protocols", "ROS 2", "Control and motion", "Real-time and Linux",
           "Estimation and perception", "Reliability and systems", "Hardware and electronics", "Planning and learning",
           "Compute and deployment", "Maps and review"]
+
+
+# Where each track is used on a robot (every lab here must be robotics-relevant; a track with no entry fails the index).
+ROBOT_USE = {
+    "C++ and bare-metal": "Firmware on the arm and joint controllers (Project Storm, Gambit)",
+    "Drivers and protocols": "Motor, sensor and bus drivers (SPI, I2C, UART, CAN FD)",
+    "ROS 2": "Robot software stack (capstones, Gambit, Storm)",
+    "Control and motion": "Joint, current and trajectory control",
+    "Real-time and Linux": "Deterministic control loops and the embedded Linux image",
+    "Estimation and perception": "State estimation, calibration, point clouds",
+    "Reliability and systems": "Watchdogs, fault handling, safety and test rigs",
+    "Hardware and electronics": "Power, motor drivers and boards for the arm and rover",
+    "Planning and learning": "Motion planning, imitation and reinforcement learning",
+    "Compute and deployment": "Choosing and deploying compute on the robot",
+    "Maps and review": "Review maps of the whole stack",
+}
 
 
 def load_labs():
@@ -26,6 +42,7 @@ def load_labs():
     for p in sorted((ROOT / "labs").rglob("*.ipynb")):
         meta = dict(json.loads(p.read_text())["metadata"]["rdl"])
         meta["path"] = p.relative_to(ROOT).as_posix()
+        meta["robot_use"] = meta.get("robot_use") or ROBOT_USE.get(meta["track"], "")
         labs.append(meta)
     return labs
 
@@ -63,6 +80,7 @@ def main():
     known = {c["term"] for c in concepts}
     labs = load_labs()
     bad = [f"{l['id']}: unknown concept {c!r}" for l in labs for c in l["concepts"] if c not in known]
+    bad += [f"{l['id']}: no robot_use (not robotics-relevant)" for l in labs if not l["robot_use"]]
     bad += [f"{l['id']}: unknown track {l['track']!r}" for l in labs if l["track"] not in TRACKS]
     if bad:
         sys.exit("\n".join(bad))
@@ -75,8 +93,8 @@ def main():
     s = ["# Schedule", "",
          f"{len(order)} labs, {DAYS_PER_WEEK} a week. Tracks are interleaved so each one advances at the same rate; "
          "a lab never comes before the labs it builds on. Do them in order, one a day.", "",
-         "| Week | Day | Lab | Title | Track | Minutes |", "|---|---|---|---|---|---|"]
-    s += [f"| {l['week']} | {l['day']} | [{l['id']}]({colab(l['path'])}) | {l['title']} | {l['track']} | {l['minutes']} |" for l in order]
+         "| Week | Day | Lab | Title | Track | Robot use | Minutes |", "|---|---|---|---|---|---|---|"]
+    s += [f"| {l['week']} | {l['day']} | [{l['id']}]({colab(l['path'])}) | {l['title']} | {l['track']} | {l['robot_use']} | {l['minutes']} |" for l in order]
     (ROOT / "SCHEDULE.md").write_text("\n".join(s) + "\n")
 
     c = ["# Curriculum coverage", "",
@@ -87,9 +105,9 @@ def main():
 
     with open(ROOT / "curriculum" / "labs.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["week", "day", "id", "title", "track", "skill_axis", "minutes", "concepts", "notebook"])
+        w.writerow(["week", "day", "id", "title", "track", "skill_axis", "robot_use", "minutes", "concepts", "notebook"])
         for l in order:
-            w.writerow([l["week"], l["day"], l["id"], l["title"], l["track"], l["axis"], l["minutes"], "; ".join(l["concepts"]), l["path"]])
+            w.writerow([l["week"], l["day"], l["id"], l["title"], l["track"], l["axis"], l["robot_use"], l["minutes"], "; ".join(l["concepts"]), l["path"]])
     missing = [r["term"] for r in concepts if r["term"] not in covered]
     print(f"{len(labs)} labs; {len(covered)}/{len(concepts)} concepts covered" + (f"; missing: {missing}" if missing else ""))
 
