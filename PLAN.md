@@ -16,11 +16,11 @@ How this repository maps to the 26-week robotics preparation plan (workbook: Rob
 
 | Folder | Plan rows | Workbook ID | Folder ID | Contents |
 |---|---|---|---|---|
-| `labs/` | 77 daily labs (not yet inside the 483.6 hour plan) | C01 to X04 | unchanged | graded Colab notebooks |
+| `labs/` | 60 daily labs (58.8 hours), the guided pass before each sprint lab | C01 to X04 | unchanged | graded Colab notebooks |
 | `sprint/` | Section 3 AI and middle-layer labs | S1 to S20 | S01 to S20 | spec and stubs; you build from scratch (S04 has Python and C++ skeletons) |
 | `embedded/` | Section 2 embedded mini projects (RoboCloud Hub phase 2 embedded lessons plus deeper material) | E1 to E21 | EMB01 to EMB21 | spec only |
 | `capstones/` | Section 1 robot projects | R1 to R14 | CAP01 to CAP14 | spec only |
-| `drills/` | 65 minute daily block | none | none | log only |
+| `drills/` | 30 minute daily block of interview questions from the RoboCloud Hub lessons you are covering | none | none | log only |
 
 Folder IDs differ from workbook IDs on purpose: the daily labs already use the IDs E01 and R01 to R08, so the plan items use the prefixes `EMB` and `CAP`.
 
@@ -60,3 +60,9 @@ Known gaps: no daily lab covers diffusion policy, ACT, vision-language-action mo
 
 - O1 controller-box (pure C) and O2 Game OS (pure C): move to the C repository.
 - Reference solutions: private repository `robotics-daily-labs-solutions`.
+
+## Cut daily labs (kept in git history, not in the plan)
+
+17 daily labs were removed on Dec 9, 2026 because they sit outside the robotics interview prep: D05 (I3C), D09 (CANopen), D10 (J1939 and diagnostics), D11 (Modbus), D13 (robot Ethernet), M05 (motion profiles), M06 (axis supervision), R06 (Yocto II), R07 (multicore Linux), R08 (heterogeneous cores), R09 (power and partitioning), RS02 (MISRA C and traceability), RS05 (self-tests), H01 (temperature measurement), H03 (clock trees), X03 (GPU execution model), MAP01 (bus and compute selection maps). Their notebooks, graders and answer keys are in the commit before the trim. Restore one with `git checkout <commit> -- <path>`.
+
+Concept coverage is now 167 of the 232 Skill Hub concepts; the list of uncovered ones is in CURRICULUM.md. That is intended: the plan targets the robotics interview material, not every concept.

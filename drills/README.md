@@ -1,4 +1,4 @@
-# Drills (65 minutes a day, 5 days a week)
+# Drills (30 minutes a day, interview questions from the RoboCloud Hub lessons you are covering, 5 days a week)
 
 Drills live on the RoboCloud Hub site and in your Anki deck, not in this repository. This folder only holds your log.
 
