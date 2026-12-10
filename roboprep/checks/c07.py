@@ -18,13 +18,13 @@ def _parse(out):
 
 
 def check_spsc():
-    r = clab.run_ctest(["spsc.c"], "c07_spsc_test.c", flags="-O2 -fsanitize=thread", sanitize=False, timeout=60)
+    r = clab.run_ctest(["spsc.cpp"], "c07_spsc_test.cpp", flags="-O2 -fsanitize=thread", sanitize=False, timeout=60)
     if "FATAL: ThreadSanitizer" in r.output:          # some kernels need address randomization off
         p = clab.sh("setarch $(uname -m) -R ./ctest_bin", timeout=60)
         r = _parse(p.stdout + p.stderr)
         if "FATAL: ThreadSanitizer" in r.output:
             print("(ThreadSanitizer cannot run here; stress test only)")
-            r = clab.run_ctest(["spsc.c"], "c07_spsc_test.c", flags="-O2", sanitize=False, timeout=60)
+            r = clab.run_ctest(["spsc.cpp"], "c07_spsc_test.cpp", flags="-O2", sanitize=False, timeout=60)
     if "ThreadSanitizer: data race" in r.output:
         raise AssertionError("ThreadSanitizer found a data race: an index or slot is accessed without the right atomics")
     r.require(5)

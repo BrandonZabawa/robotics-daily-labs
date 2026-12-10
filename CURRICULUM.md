@@ -4,35 +4,35 @@ Every concept from the Skill Hub tab of the prep sheet (plus the added ROS 2 tra
 
 | Concept | Skill Hub layer | Math or Concept | Lab |
 |---|---|---|---|
-| Bit mask and shift | C and bare-metal | Math | C01 |
-| Read-modify-write | C and bare-metal | Concept | C01 |
-| Timer prescaler and auto-reload | C and bare-metal | Math | C03 |
-| Integer promotion and usual arithmetic conversions | C and bare-metal | Concept | C02 |
-| Signed overflow | C and bare-metal | Concept | C02 |
-| Undefined, unspecified and implementation-defined behavior | C and bare-metal | Concept | C02 |
-| Saturating arithmetic | C and bare-metal | Math | C02 |
-| Q15 fixed-point multiply | C and bare-metal | Math | C03 |
-| Struct padding and alignment | C and bare-metal | Concept | C04 |
-| Endianness and serialization | C and bare-metal | Concept | C04 |
-| Strict aliasing | C and bare-metal | Concept | C04 |
-| Memory-mapped registers | C and bare-metal | Concept | C01 |
-| volatile | C and bare-metal | Concept | C01 |
-| Atomic set and reset registers | C and bare-metal | Concept | C01 |
-| Clock gating | C and bare-metal | Concept | C05 |
-| Debouncing | C and bare-metal | Concept | C08 |
-| Linker script sections | C and bare-metal | Concept | C05 |
-| Load versus run address | C and bare-metal | Concept | C05 |
-| Reset sequence and vector table | C and bare-metal | Concept | C05 |
-| Stack and heap layout | C and bare-metal | Concept | C05 |
-| Race condition and atomicity | C and bare-metal | Concept | C07 |
-| Memory barrier and compiler reordering | C and bare-metal | Concept | C07 |
-| Lock-free single-producer single-consumer queue | C and bare-metal | Concept | C07 |
-| Exception entry and stacking | C and bare-metal | Concept | C06 |
-| EXC_RETURN | C and bare-metal | Concept | C06 |
-| Fault status registers | C and bare-metal | Concept | C06 |
-| Wraparound-safe time comparison | C and bare-metal | Math | C08 |
-| Fixed-block memory pool | C and bare-metal | Concept | C08 |
-| Stack overflow detection | C and bare-metal | Concept | C08 |
+| Bit mask and shift | C++ and bare-metal | Math | C01 |
+| Read-modify-write | C++ and bare-metal | Concept | C01 |
+| Timer prescaler and auto-reload | C++ and bare-metal | Math | C03 |
+| Integer promotion and usual arithmetic conversions | C++ and bare-metal | Concept | C02 |
+| Signed overflow | C++ and bare-metal | Concept | C02 |
+| Undefined, unspecified and implementation-defined behavior | C++ and bare-metal | Concept | C02 |
+| Saturating arithmetic | C++ and bare-metal | Math | C02 |
+| Q15 fixed-point multiply | C++ and bare-metal | Math | C03 |
+| Struct padding and alignment | C++ and bare-metal | Concept | C04 |
+| Endianness and serialization | C++ and bare-metal | Concept | C04 |
+| Strict aliasing | C++ and bare-metal | Concept | C04 |
+| Memory-mapped registers | C++ and bare-metal | Concept | C01 |
+| volatile | C++ and bare-metal | Concept | C01 |
+| Atomic set and reset registers | C++ and bare-metal | Concept | C01 |
+| Clock gating | C++ and bare-metal | Concept | C05 |
+| Debouncing | C++ and bare-metal | Concept | C08 |
+| Linker script sections | C++ and bare-metal | Concept | C05 |
+| Load versus run address | C++ and bare-metal | Concept | C05 |
+| Reset sequence and vector table | C++ and bare-metal | Concept | C05 |
+| Stack and heap layout | C++ and bare-metal | Concept | C05 |
+| Race condition and atomicity | C++ and bare-metal | Concept | C07 |
+| Memory barrier and compiler reordering | C++ and bare-metal | Concept | C07 |
+| Lock-free single-producer single-consumer queue | C++ and bare-metal | Concept | C07 |
+| Exception entry and stacking | C++ and bare-metal | Concept | C06 |
+| EXC_RETURN | C++ and bare-metal | Concept | C06 |
+| Fault status registers | C++ and bare-metal | Concept | C06 |
+| Wraparound-safe time comparison | C++ and bare-metal | Math | C08 |
+| Fixed-block memory pool | C++ and bare-metal | Concept | C08 |
+| Stack overflow detection | C++ and bare-metal | Concept | C08 |
 | Cyclic redundancy check | Drivers and protocols | Math | D01 |
 | Streaming frame parser | Drivers and protocols | Concept | D02 |
 | Consistent Overhead Byte Stuffing | Drivers and protocols | Concept | D02 |
@@ -44,12 +44,12 @@ Every concept from the Skill Hub tab of the prep sheet (plus the added ROS 2 tra
 | I2C bus recovery | Drivers and protocols | Concept | D04 |
 | Clock stretching | Drivers and protocols | Concept | D04 |
 | I2C pull-up sizing | Drivers and protocols | Math | D04 |
-| I3C (Improved Inter-Integrated Circuit) | Drivers and protocols | Concept | D05 |
-| I3C dynamic address assignment | Drivers and protocols | Concept | D05 |
-| I3C in-band interrupt and hot-join | Drivers and protocols | Concept | D05 |
-| I3C common command codes | Drivers and protocols | Concept | D05 |
-| I3C high data rate modes | Drivers and protocols | Concept | D05 |
-| I3C versus I2C trade-offs | Drivers and protocols | Concept | D05 |
+| I3C (Improved Inter-Integrated Circuit) | Drivers and protocols | Concept | **missing** |
+| I3C dynamic address assignment | Drivers and protocols | Concept | **missing** |
+| I3C in-band interrupt and hot-join | Drivers and protocols | Concept | **missing** |
+| I3C common command codes | Drivers and protocols | Concept | **missing** |
+| I3C high data rate modes | Drivers and protocols | Concept | **missing** |
+| I3C versus I2C trade-offs | Drivers and protocols | Concept | **missing** |
 | Quad and octal SPI flash | Drivers and protocols | Concept | D03 |
 | CAN arbitration | Drivers and protocols | Concept | D06 |
 | CAN bit stuffing | Drivers and protocols | Concept | D06 |
@@ -61,21 +61,21 @@ Every concept from the Skill Hub tab of the prep sheet (plus the added ROS 2 tra
 | CAN termination | Drivers and protocols | Concept | D07 |
 | CAN FD data length codes and bit rate switch | Drivers and protocols | Concept | D08 |
 | CAN heartbeat and node guarding | Drivers and protocols | Concept | D08 |
-| CANopen object dictionary | Drivers and protocols | Concept | D09 |
-| CANopen PDO and SDO | Drivers and protocols | Concept | D09 |
-| CANopen network management | Drivers and protocols | Concept | D09 |
-| CiA 402 drive state machine | Drivers and protocols | Concept | D09 |
-| J1939 parameter group numbers | Drivers and protocols | Concept | D10 |
-| J1939 address claiming | Drivers and protocols | Concept | D10 |
-| ISO-TP transport segmentation | Drivers and protocols | Concept | D10 |
-| Unified Diagnostic Services | Drivers and protocols | Concept | D10 |
+| CANopen object dictionary | Drivers and protocols | Concept | **missing** |
+| CANopen PDO and SDO | Drivers and protocols | Concept | **missing** |
+| CANopen network management | Drivers and protocols | Concept | **missing** |
+| CiA 402 drive state machine | Drivers and protocols | Concept | **missing** |
+| J1939 parameter group numbers | Drivers and protocols | Concept | **missing** |
+| J1939 address claiming | Drivers and protocols | Concept | **missing** |
+| ISO-TP transport segmentation | Drivers and protocols | Concept | **missing** |
+| Unified Diagnostic Services | Drivers and protocols | Concept | **missing** |
 | Cyphal and DroneCAN | Drivers and protocols | Concept | D08 |
 | Time-triggered CAN | Drivers and protocols | Concept | D08 |
-| Modbus RTU framing | Drivers and protocols | Concept | D11 |
-| RS-485 driver-enable timing | Drivers and protocols | Concept | D11 |
+| Modbus RTU framing | Drivers and protocols | Concept | **missing** |
+| RS-485 driver-enable timing | Drivers and protocols | Concept | **missing** |
 | Idempotent command | Drivers and protocols | Concept | D02 |
 | Dispatch table | Drivers and protocols | Concept | D02 |
-| Half-duplex bus time budget | Drivers and protocols | Math | D11 |
+| Half-duplex bus time budget | Drivers and protocols | Math | **missing** |
 | SocketCAN | Drivers and protocols | Concept | D12 |
 | Linux Industrial I/O and sysfs | Drivers and protocols | Concept | D12 |
 | Rate-monotonic scheduling | Real-time and Linux | Math | R01 |
@@ -95,32 +95,32 @@ Every concept from the Skill Hub tab of the prep sheet (plus the added ROS 2 tra
 | ROS 2 quality of service | Real-time and Linux | Concept | ROS03, ROS10 |
 | Hardware abstraction layer and dependency injection | Reliability and systems | Concept | RS01 |
 | Test doubles and coverage | Reliability and systems | Concept | RS01 |
-| MISRA C and static analysis | Reliability and systems | Concept | RS02 |
+| MISRA C and static analysis | Reliability and systems | Concept | **missing** |
 | Bootloader image validation | Reliability and systems | Concept | RS03 |
 | A/B images and rollback | Reliability and systems | Concept | RS03 |
 | Flash programming and wear | Reliability and systems | Concept | RS03 |
 | Append-only log with commit markers | Reliability and systems | Concept | RS04 |
 | Watchdog supervision | Reliability and systems | Concept | RS04 |
-| Power-on self-test and march tests | Reliability and systems | Concept | RS05 |
+| Power-on self-test and march tests | Reliability and systems | Concept | **missing** |
 | Reset cause and degraded mode | Reliability and systems | Concept | RS04 |
-| MTBF and exponential reliability | Reliability and systems | Math | RS05 |
-| Requirements traceability | Reliability and systems | Concept | RS02 |
-| IEC 62304 software safety classes | Reliability and systems | Concept | RS02 |
-| Design for test and manufacturing test | Reliability and systems | Concept | RS05 |
+| MTBF and exponential reliability | Reliability and systems | Math | **missing** |
+| Requirements traceability | Reliability and systems | Concept | **missing** |
+| IEC 62304 software safety classes | Reliability and systems | Concept | **missing** |
+| Design for test and manufacturing test | Reliability and systems | Concept | **missing** |
 | Post-mortem debugging | Reliability and systems | Concept | RS04 |
 | Fail-safe design and fault latching | Reliability and systems | Concept | RS06 |
 | Emergency stop categories | Reliability and systems | Concept | RS06 |
 | Hierarchical state machine | Reliability and systems | Concept | RS06 |
 | Behavior tree | Reliability and systems | Concept | RS07 |
 | Compute partitioning and safety architecture | Reliability and systems | Concept | RS06 |
-| Voltage divider and thermistor Beta equation | Hardware and electronics | Math | H01 |
-| Ratiometric measurement | Hardware and electronics | Concept | H01 |
-| ADC resolution and effective number of bits | Hardware and electronics | Math | H01 |
-| Oversampling | Hardware and electronics | Math | H01 |
+| Voltage divider and thermistor Beta equation | Hardware and electronics | Math | **missing** |
+| Ratiometric measurement | Hardware and electronics | Concept | **missing** |
+| ADC resolution and effective number of bits | Hardware and electronics | Math | **missing** |
+| Oversampling | Hardware and electronics | Math | **missing** |
 | DMA double buffering | Hardware and electronics | Concept | H02 |
 | Duty-cycled average current | Hardware and electronics | Math | H02 |
-| Phase-locked loop and clock accuracy | Hardware and electronics | Math | H03 |
-| Propagation delay and timing budget | Hardware and electronics | Math | H03 |
+| Phase-locked loop and clock accuracy | Hardware and electronics | Math | **missing** |
+| Propagation delay and timing budget | Hardware and electronics | Math | **missing** |
 | Nyquist sampling and aliasing | Hardware and electronics | Math | H02 |
 | Center-aligned PWM and dead time | Control and motion | Concept | M01 |
 | Input capture | Control and motion | Concept | M01 |
@@ -131,25 +131,25 @@ Every concept from the Skill Hub tab of the prep sheet (plus the added ROS 2 tra
 | Discretizing a first-order filter | Control and motion | Math | M03 |
 | Step response metrics | Control and motion | Math | M03 |
 | First-order plus dead-time model | Control and motion | Math | M04 |
-| Trapezoidal motion profile | Control and motion | Math | M05 |
-| Stepper acceleration ramp | Control and motion | Math | M05 |
-| Digital differential analyzer | Control and motion | Math | M05 |
-| Following error and homing | Control and motion | Concept | M06 |
-| Current-based collision detection | Control and motion | Math | M06 |
+| Trapezoidal motion profile | Control and motion | Math | **missing** |
+| Stepper acceleration ramp | Control and motion | Math | **missing** |
+| Digital differential analyzer | Control and motion | Math | **missing** |
+| Following error and homing | Control and motion | Concept | **missing** |
+| Current-based collision detection | Control and motion | Math | **missing** |
 | Clarke and Park transforms | Control and motion | Math | M07 |
 | Field-oriented control | Control and motion | Concept | M07 |
 | Space vector modulation and back-EMF | Control and motion | Concept | M07 |
-| Dead-man switch and velocity limiting | Control and motion | Concept | M06 |
-| Two-way time transfer | Estimation and perception | Math | D13 |
+| Dead-man switch and velocity limiting | Control and motion | Concept | **missing** |
+| Two-way time transfer | Estimation and perception | Math | **missing** |
 | Homogeneous transform | Estimation and perception | Math | E01 |
 | Quaternion and Euler angles | Estimation and perception | Math | E01 |
 | Jacobian and singularities | Estimation and perception | Math | P01 |
 | Gauss-Newton calibration | Estimation and perception | Math | E02 |
 | Configuration space and A* search | Planning and learning | Concept | P02 |
-| Rapid spanning tree protocol | Drivers and protocols | Concept | D13 |
-| Virtual local area network | Drivers and protocols | Concept | D13 |
-| Precision Time Protocol | Drivers and protocols | Concept | D13 |
-| EtherCAT processing on the fly | Drivers and protocols | Concept | D13 |
+| Rapid spanning tree protocol | Drivers and protocols | Concept | **missing** |
+| Virtual local area network | Drivers and protocols | Concept | **missing** |
+| Precision Time Protocol | Drivers and protocols | Concept | **missing** |
+| EtherCAT processing on the fly | Drivers and protocols | Concept | **missing** |
 | Yocto Project and Poky | Real-time and Linux | Concept | R05 |
 | BitBake and tasks | Real-time and Linux | Concept | R05 |
 | Recipe (.bb) and append file (.bbappend) | Real-time and Linux | Concept | R05 |
@@ -157,28 +157,28 @@ Every concept from the Skill Hub tab of the prep sheet (plus the added ROS 2 tra
 | Board support package layer and machine configuration | Real-time and Linux | Concept | R05 |
 | Image recipe and IMAGE_INSTALL | Real-time and Linux | Concept | R05 |
 | Distribution features and init system | Real-time and Linux | Concept | R05 |
-| Shared state cache and downloads directory | Real-time and Linux | Concept | R06 |
-| Kernel recipe and configuration fragments | Real-time and Linux | Concept | R06 |
-| Out-of-tree kernel module recipe | Real-time and Linux | Concept | R06 |
-| Software development kit and devtool | Real-time and Linux | Concept | R06 |
-| Reproducible builds, licenses and software bill of materials | Real-time and Linux | Concept | R06 |
-| Yocto versus Buildroot | Real-time and Linux | Concept | R06 |
-| Over-the-air update for embedded Linux | Real-time and Linux | Concept | R06 |
-| Symmetric multiprocessing | Real-time and Linux | Concept | R07 |
-| Asymmetric multiprocessing | Real-time and Linux | Concept | R08 |
-| Heterogeneous multicore system on chip | Real-time and Linux | Concept | R08 |
-| CPU affinity and core isolation | Real-time and Linux | Concept | R07 |
-| Interrupt affinity | Real-time and Linux | Concept | R07 |
-| Cache coherence and false sharing | Real-time and Linux | Concept | R07 |
-| Memory ordering and spinlocks across cores | Real-time and Linux | Concept | R08 |
-| Amdahl's law | Real-time and Linux | Math | R07 |
+| Shared state cache and downloads directory | Real-time and Linux | Concept | **missing** |
+| Kernel recipe and configuration fragments | Real-time and Linux | Concept | **missing** |
+| Out-of-tree kernel module recipe | Real-time and Linux | Concept | **missing** |
+| Software development kit and devtool | Real-time and Linux | Concept | **missing** |
+| Reproducible builds, licenses and software bill of materials | Real-time and Linux | Concept | **missing** |
+| Yocto versus Buildroot | Real-time and Linux | Concept | **missing** |
+| Over-the-air update for embedded Linux | Real-time and Linux | Concept | **missing** |
+| Symmetric multiprocessing | Real-time and Linux | Concept | **missing** |
+| Asymmetric multiprocessing | Real-time and Linux | Concept | **missing** |
+| Heterogeneous multicore system on chip | Real-time and Linux | Concept | **missing** |
+| CPU affinity and core isolation | Real-time and Linux | Concept | **missing** |
+| Interrupt affinity | Real-time and Linux | Concept | **missing** |
+| Cache coherence and false sharing | Real-time and Linux | Concept | **missing** |
+| Memory ordering and spinlocks across cores | Real-time and Linux | Concept | **missing** |
+| Amdahl's law | Real-time and Linux | Math | **missing** |
 | Per-core utilization budget | Real-time and Linux | Math | R01 |
-| Remote processor framework and boot of a microcontroller core | Real-time and Linux | Concept | R08 |
-| RPMsg and OpenAMP | Real-time and Linux | Concept | R08 |
-| Shared-memory ring buffer with doorbell | Real-time and Linux | Concept | R08 |
-| Hypervisor and partitioning | Real-time and Linux | Concept | R09 |
-| big.LITTLE and frequency scaling | Real-time and Linux | Concept | R09 |
-| CPU hotplug and idle states | Real-time and Linux | Concept | R09 |
+| Remote processor framework and boot of a microcontroller core | Real-time and Linux | Concept | **missing** |
+| RPMsg and OpenAMP | Real-time and Linux | Concept | **missing** |
+| Shared-memory ring buffer with doorbell | Real-time and Linux | Concept | **missing** |
+| Hypervisor and partitioning | Real-time and Linux | Concept | **missing** |
+| big.LITTLE and frequency scaling | Real-time and Linux | Concept | **missing** |
+| CPU hotplug and idle states | Real-time and Linux | Concept | **missing** |
 | Kalman filter | Estimation | Math | E03 |
 | Kalman gain | Estimation | Math | E03 |
 | Process noise (Q) and measurement noise (R) | Estimation | Math | E03 |
@@ -215,15 +215,15 @@ Every concept from the Skill Hub tab of the prep sheet (plus the added ROS 2 tra
 | Post-training quantization versus quantization-aware training | Deployment | Concept | X01 |
 | Arithmetic intensity and roofline | Deployment | Math | X02 |
 | Multiply-accumulate | Deployment | Math | X02 |
-| Warp, block, coalescing | Deployment | Concept | X03 |
+| Warp, block, coalescing | Deployment | Concept | **missing** |
 | ONNX, TensorRT, TensorFlow Lite | Deployment | Concept | X04 |
 | Operator fallback | Deployment | Concept | X04 |
 | Latency versus throughput | Deployment | Math | X02 |
 | Energy per inference | Deployment | Math | X02 |
 | Direct memory access and cache coherence | Deployment | Concept | X04 |
-| Systolic array | Deployment | Concept | X03 |
-| Bus selection map | Maps | Concept | MAP01 |
-| Compute selection map | Maps | Concept | MAP01 |
+| Systolic array | Deployment | Concept | **missing** |
+| Bus selection map | Maps | Concept | **missing** |
+| Compute selection map | Maps | Concept | **missing** |
 | ROS 2 nodes and topics | ROS 2 | Concept | ROS01, ROS10 |
 | ROS 2 services and parameters | ROS 2 | Concept | ROS02 |
 | ROS 2 actions | ROS 2 | Concept | ROS04 |

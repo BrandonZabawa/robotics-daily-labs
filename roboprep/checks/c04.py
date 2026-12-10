@@ -31,13 +31,13 @@ def check_layout(pred):
     if any(v is None for v in pred.values()):
         raise NotImplementedError
     keys = list(pred)
-    open("layout.c", "w").write(PROG % "\n".join(f'    printf("%d\\n", (int)({k}));' for k in keys))
-    out = clab.compile_run("layout.c", flags="-O0").split()
+    open("layout.cpp", "w").write(PROG % "\n".join(f'    printf("%d\\n", (int)({k}));' for k in keys))
+    out = clab.compile_run("layout.cpp", flags="-O0").split()
     wrong = [f"{k}: you said {pred[k]}, compiler says {a}" for k, a in zip(keys, out) if int(pred[k]) != int(a)]
     assert not wrong, "; ".join(wrong)
 
 
 def check_wire():
-    r = clab.sh("gcc -std=c11 -O2 -Wstrict-aliasing=2 -Werror=strict-aliasing -c wire.c -o /dev/null")
+    r = clab.sh("g++ -std=gnu++17 -O2 -Wstrict-aliasing=2 -Werror=strict-aliasing -c wire.cpp -o /dev/null")
     assert r.returncode == 0, "strict aliasing violation:\n" + r.stderr[-600:]
-    clab.run_ctest(["wire.c"], "c04_wire_test.c").require(6)
+    clab.run_ctest(["wire.cpp"], "c04_wire_test.cpp").require(6)

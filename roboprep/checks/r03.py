@@ -13,4 +13,4 @@ HINTS = {"periodic": "next.tv_nsec += period; normalize; clock_nanosleep(CLOCK_M
 
 
 def check_periodic():
-    clab.run_ctest(["periodic.c"], "r03_periodic_test.c", sanitize=False, flags="-O2", timeout=30).require(3)
+    clab.run_ctest(["periodic.cpp"], "r03_periodic_test.cpp", sanitize=False, flags="-O2", timeout=30).require(3)

@@ -3,7 +3,8 @@
     lab.check("crc16", "d01_crc.c")        # instead of lab.check("crc16", crc16_ccitt_false, crc16_modbus)
 
 1. Your files are compiled into a shared library with roboprep/c/include on the include path
-   (gcc -std=gnu11 for .c, g++ -std=gnu++17 when any file is .cc/.cpp/.cxx). Compiler errors and warnings are shown.
+   (g++ -std=gnu++17). Compiler errors and warnings are shown. Robotics code in this repository is C++ or Python
+   only: a .c file is refused (plain C belongs in the separate C-language repository for non-robotics projects).
 2. The lab's grader has a `c_<check>(lib)` adapter that wraps your functions (prototypes in
    roboprep/c/include/<lab>.h) into Python callables with the same behavior as the Python exercise.
 3. The tests run in a forked child process, so a segfault or an infinite loop in your code is reported as a failed
@@ -27,7 +28,8 @@ from .core import ROOT
 
 INC = ROOT / "roboprep" / "c" / "include"
 CPP_EXT = (".cc", ".cpp", ".cxx")
-SRC_EXT = (".c",) + CPP_EXT
+C_EXT = (".c",)                     # recognized only so it can be refused with a clear message
+SRC_EXT = C_EXT + CPP_EXT
 
 
 def is_source(arg) -> bool:
@@ -40,11 +42,11 @@ def build(sources, flags: str = "") -> str:
     for s in sources:
         if not os.path.exists(s):
             raise AssertionError(f"{s} not found: run its %%writefile cell first")
-    cpp = any(s.endswith(CPP_EXT) for s in sources)
+    refuse_c(sources)
     digest = hashlib.sha1((flags + "".join(pathlib.Path(s).read_text() for s in sources)).encode()).hexdigest()[:12]
     out = pathlib.Path(f"_cbuild_{digest}.so").resolve()
     if not out.exists():
-        cc = "g++ -std=gnu++17" if cpp else "gcc -std=gnu11"
+        cc = "g++ -std=gnu++17"
         cmd = f"{cc} -shared -fPIC -O1 -g -Wall -Wextra -I{INC} -I. {flags} {' '.join(sources)} -o {out} -lm"
         r = subprocess.run(cmd, shell=True, capture_output=True, text=True)
         if r.returncode != 0:
@@ -52,6 +54,15 @@ def build(sources, flags: str = "") -> str:
         if r.stderr.strip():
             print("compiler warnings:\n" + _short(r.stderr))
     return str(out)
+
+
+def refuse_c(sources):
+    """Robotics labs are C++ or Python only. Name the files to rename instead of failing inside the compiler."""
+    bad = [str(s) for s in sources if str(s).endswith(C_EXT)]
+    if bad:
+        raise AssertionError(
+            "C++ or Python only in this repository: rename " + ", ".join(pathlib.Path(b).name for b in bad)
+            + " to .cpp (C-style code is fine inside a .cpp file). Plain C is for the non-robotics C repository.")
 
 
 def _short(text: str, limit: int = 2500) -> str:

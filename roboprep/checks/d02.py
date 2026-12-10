@@ -13,16 +13,16 @@ HINTS = {
     "parser": "Non-zero bytes go into raw[] (set overflow if full); on 0x00 decode, check CRC (big-endian last 2 bytes), then reset.",
     "dispatch": "Loop over table; check args length; compare seq with last_seq before calling the handler.",
 }
-SRC = ["cobs.c", "proto.c", "crc.c"]
+SRC = ["cobs.cpp", "proto.cpp", "crc.cpp"]
 
 
 def check_cobs():
-    clab.run_ctest(SRC, "d02_test.c", run_args="cobs").require(9)
+    clab.run_ctest(SRC, "d02_test.cpp", run_args="cobs").require(9)
 
 
 def check_parser():
-    clab.run_ctest(SRC, "d02_test.c", run_args="parser").require(5)
+    clab.run_ctest(SRC, "d02_test.cpp", run_args="parser").require(5)
 
 
 def check_dispatch():
-    clab.run_ctest(SRC, "d02_test.c", run_args="dispatch").require(7)
+    clab.run_ctest(SRC, "d02_test.cpp", run_args="dispatch").require(7)

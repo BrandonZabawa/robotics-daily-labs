@@ -16,11 +16,11 @@ HINTS = {
 
 
 def check_regs():
-    clab.run_ctest(["regs.c"], "c01_regs_test.c").require(10)
+    clab.run_ctest(["regs.cpp"], "c01_regs_test.cpp").require(10)
 
 
 def check_volatile():
-    r = clab.run_ctest(["wait.c"], "c01_wait_test.c", flags="-O2", sanitize=False, timeout=5)
+    r = clab.run_ctest(["wait.cpp"], "c01_wait_test.cpp", flags="-O2", sanitize=False, timeout=5)
     if r.stage == "timeout":
         raise AssertionError("wait_ready never returned at -O2: the load was hoisted out of the loop")
     r.require(1)

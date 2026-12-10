@@ -15,7 +15,7 @@ HINTS = {
 
 
 def check_q15():
-    clab.run_ctest(["q15.c"], "c03_q15_test.c").require(8)
+    clab.run_ctest(["q15.cpp"], "c03_q15_test.cpp").require(8)
 
 
 

@@ -39,8 +39,8 @@ CAT = {
 def check_predict(pred):
     keys = list(pred)
     body = "\n".join(f'    printf("%d\\n", (int)({k}));' for k in keys)
-    open("predict.c", "w").write(PROG % body)
-    out = clab.compile_run("predict.c", flags="-O0 -w").split()
+    open("predict.cpp", "w").write(PROG % body)
+    out = clab.compile_run("predict.cpp", flags="-O0 -w").split()
     wrong = []
     for k, actual in zip(keys, out):
         if pred[k] is None:
@@ -51,7 +51,7 @@ def check_predict(pred):
 
 
 def check_saturate():
-    clab.run_ctest(["sat.c"], "c02_sat_test.c").require(9)
+    clab.run_ctest(["sat.cpp"], "c02_sat_test.cpp").require(9)
 
 
 def check_categories(cats):
