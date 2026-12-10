@@ -12,6 +12,45 @@
 
 Bloom levels 1 to 5 are tagged on every checkpoint question.
 
+## How to use this repository (read this first)
+
+Four kinds of work, each with its own way of proving it is done. Do them in this order for every topic:
+
+| Step | Where | What you do | How you know it worked |
+|---|---|---|---|
+| 1. Daily lab (guided pass) | `labs/<track>/` in Colab, order in [SCHEDULE.md](SCHEDULE.md) | Cold attempt: notes closed, no AI, no internet. Fill the stubs, run the checks. | `lab.score()` prints a score out of 10 (code 4, math 3, concept 3). A hinted attempt is logged as hinted. |
+| 2. Sprint lab (build from scratch) | `sprint/S01` to `S20` | Read the folder's README (language, where it runs, **Done when**). Put your code and your own tests in the same folder. | Run your own command and measure the number in the **Done when** line. Where the line names a reference (SciPy, OpenCV, python-control), compare against it. |
+| 3. Embedded mini project | `embedded/EMB01` to `EMB21` | Same as the sprint labs, on Renode or the board. | Measured numbers from Renode output, logic analyzer capture or a timing log. |
+| 4. Capstone (robot project) | `capstones/CAP01` to `CAP14` | Uses the sprint labs you built. Simulation first, hardware after. | Success rate over the number of trials in the **Done when** line, counted from simulation ground truth or hardware logs. Save the logs and a demo video. |
+| Daily drills | `drills/LOG.md` | Interview questions, flashcards and data structures. One line a day: date, block, done, missed, one thing to re-drill. | The log itself. |
+
+### Where to check your results
+
+- **Daily labs:** the graders in `roboprep/checks/` run when you call `lab.check(...)`. They hold the expected values, so do not open them before you score. The score line at the bottom of the notebook is the record; keep your saved Colab copy.
+- **Sprint labs, embedded projects and capstones have no automatic grader.** The check is the **Done when** line in the folder's README. You run your own command, read the number, and write three things in `RESULT.md` in the same folder: the command, the measured result, and `Done-when line met: yes` or `no`. A row counts as finished only when that last line says `yes`.
+- **Capstone results** also need a demo video link in `RESULT.md`. The capstone README states the trial count (for example CAP03 counts successes over 50 trials, and CAP07 counts 50 trials using estimated pose instead of ground truth, with behavior cloning and DAgger first).
+- **Project Storm work (CAP09):** the team repository's own tests and your metrics harness are the check. Link the pull request and the demo video in `RESULT.md`.
+- **Checking the graders themselves:** `python tools/run_all.py --keys ../robotics-daily-labs-solutions/answer_key` runs the answer keys against the graders (every check should pass, 10 of 10). It proves the graders work, not that your code does.
+
+### Counting your progress
+
+Finished rows are the ones whose `RESULT.md` ends with `Done-when line met: yes`:
+
+```bash
+for d in sprint embedded capstones; do
+  echo "$d: $(grep -lE 'met: yes[[:space:]]*$' $d/*/RESULT.md 2>/dev/null | wc -l) finished of $(ls -d $d/*/ | wc -l)"
+done
+```
+
+### Getting the most out of it
+
+1. Do the daily lab first, then the sprint lab it feeds (the table in [PLAN.md](PLAN.md) shows which lab feeds which). Never skip the cold attempt.
+2. Write the measured number down the same day. A number without a command is not a result.
+3. Put a demo clip and the measured number at the top of each finished folder's `RESULT.md`. An interviewer opening the repository should see numbers within one click.
+4. Log the drills every day, even a short one, so the commit history shows consistency.
+5. The answer keys live in the private repository. Keep them there.
+6. `CURRICULUM.md` rows marked **missing** are concepts with no lab. They were cut on purpose (list in PLAN.md). To add one, follow "Adding harder levels" below, or restore a cut lab with `git checkout <commit> -- <path>`.
+
 ## Daily routine
 
 1. Open today's lab from [SCHEDULE.md](SCHEDULE.md) (Colab badge at the top of each notebook).
@@ -77,7 +116,11 @@ roboprep/core.py                  Lab: checks, answers, rubric, score
 roboprep/cbind.py                 C++ grading: compile, wrap with ctypes, run isolated
 roboprep/ros.py                   ROS 2 environment, background nodes, colcon builds for C++ nodes
 roboprep/checks/<lab>.py          one grader per lab
-sprint/ embedded/ capstones/ drills/   the 26-week plan, see PLAN.md
+sprint/S01..S20                   labs you build from scratch (README spec + RESULT.md); see PLAN.md
+embedded/EMB01..EMB21             embedded mini projects (README spec + RESULT.md)
+capstones/CAP01..CAP14            robot projects (README spec + RESULT.md with a demo video link)
+drills/LOG.md                     one line a day for interview questions, flashcards, data structures
+work/                             scratch folder made by tools/run_all.py; ignored by git
 roboprep/c/include/<lab>.h        C++ declarations for each lab
 curriculum/concepts.csv           the 232 Skill Hub concepts (167 covered by the labs)
 curriculum/labs.csv               lab list for importing into the sheet
