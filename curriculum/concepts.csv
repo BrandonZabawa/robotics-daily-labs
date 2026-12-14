@@ -254,3 +254,8 @@ Policy gradient and proximal policy optimization,Learning,Math,Gap fill
 Generalized advantage estimation,Learning,Math,Gap fill
 Vision-language-action models and action tokenization,Learning,Concept,Gap fill
 World models and sampling-based model predictive control,Learning,Math,Gap fill
+Whole-body control of a mobile manipulator,Learning,Math,Gap fill
+Residual policy learning,Learning,Concept,Gap fill
+Conditional variational autoencoder for action chunking,Learning,Math,Gap fill
+Soft actor-critic and truncated quantile critics,Learning,Math,Gap fill
+Experience replay and target networks,Learning,Concept,Gap fill

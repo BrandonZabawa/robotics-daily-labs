@@ -259,3 +259,8 @@ Every concept from the Skill Hub tab of the prep sheet (plus the ROS 2 track and
 | Generalized advantage estimation | Learning | Math | P11 |
 | Vision-language-action models and action tokenization | Learning | Concept | P12 |
 | World models and sampling-based model predictive control | Learning | Math | P13 |
+| Whole-body control of a mobile manipulator | Learning | Math | P17 |
+| Residual policy learning | Learning | Concept | P17 |
+| Conditional variational autoencoder for action chunking | Learning | Math | P15 |
+| Soft actor-critic and truncated quantile critics | Learning | Math | P16 |
+| Experience replay and target networks | Learning | Concept | P16 |
