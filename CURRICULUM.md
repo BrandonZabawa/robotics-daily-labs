@@ -1,6 +1,6 @@
 # Curriculum coverage
 
-Every concept from the Skill Hub tab of the prep sheet (plus the added ROS 2 track) and the lab that teaches it.
+Every concept from the Skill Hub tab of the prep sheet (plus the ROS 2 track and the gap-fill concepts) and the lab that teaches it.
 
 | Concept | Skill Hub layer | Math or Concept | Lab |
 |---|---|---|---|
@@ -208,7 +208,7 @@ Every concept from the Skill Hub tab of the prep sheet (plus the added ROS 2 tra
 | Linear Quadratic Regulator | Control | Math | P04 |
 | Model predictive control | Control | Concept | P04 |
 | Behavior cloning | Learning | Concept | P05 |
-| Action chunking transformer, diffusion policy | Learning | Concept | P05 |
+| Action chunking transformer, diffusion policy | Learning | Concept | P05, P09, P10 |
 | Reinforcement learning | Learning | Concept | P06 |
 | Sim-to-real gap and domain randomization | Learning | Concept | P06 |
 | Quantization | Deployment | Math | X01 |
@@ -236,3 +236,26 @@ Every concept from the Skill Hub tab of the prep sheet (plus the added ROS 2 tra
 | Custom interfaces (msg and srv) | ROS 2 | Concept | ROS07 |
 | rosbag2 recording and analysis | ROS 2 | Concept | ROS09 |
 | DDS discovery and domain ID | ROS 2 | Concept | ROS01 |
+| Voxel downsampling of point clouds | Perception | Concept | E10 |
+| RANSAC plane fitting | Perception | Math | E10 |
+| Euclidean clustering | Perception | Concept | E10 |
+| Iterative closest point scan matching | Perception | Math | E11 |
+| Costmap inflation | ROS 2 | Math | ROS11 |
+| Local trajectory rollout and scoring | ROS 2 | Concept | ROS11 |
+| Planning scene and collision checking | ROS 2 | Concept | ROS12 |
+| Joint trajectory time parameterization | ROS 2 | Math | ROS12 |
+| Backpropagation and gradient descent | Learning | Math | P07 |
+| Convolutional networks | Learning | Concept | P07 |
+| Validation split and early stopping | Learning | Concept | P07 |
+| Intersection over union and non-maximum suppression | Learning | Math | P08 |
+| Average precision | Learning | Math | P08 |
+| Segmentation overlap metrics | Learning | Math | P08 |
+| Image-based visual servoing | Perception | Math | E12 |
+| Confidence intervals for success rates | Learning | Math | P14 |
+| Paired policy comparison and trial counts | Learning | Math | P14 |
+| Attention and transformers | Learning | Math | P09 |
+| Denoising diffusion | Learning | Math | P10 |
+| Policy gradient and proximal policy optimization | Learning | Math | P11 |
+| Generalized advantage estimation | Learning | Math | P11 |
+| Vision-language-action models and action tokenization | Learning | Concept | P12 |
+| World models and sampling-based model predictive control | Learning | Math | P13 |

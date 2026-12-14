@@ -84,7 +84,11 @@ def main():
     bad += [f"{l['id']}: unknown track {l['track']!r}" for l in labs if l["track"] not in TRACKS]
     if bad:
         sys.exit("\n".join(bad))
-    order = schedule(labs)
+    # Labs marked "extra" (gap fills) are appended in their own order, so the original schedule keeps its places.
+    order = schedule([l for l in labs if not l.get("extra")])
+    for lab in sorted((l for l in labs if l.get("extra")), key=lambda l: l["extra"]):
+        lab["week"], lab["day"] = len(order) // DAYS_PER_WEEK + 1, len(order) % DAYS_PER_WEEK + 1
+        order.append(lab)
     covered = {}
     for l in labs:
         for c in l["concepts"]:
@@ -92,13 +96,14 @@ def main():
 
     s = ["# Schedule", "",
          f"{len(order)} labs, {DAYS_PER_WEEK} a week. Tracks are interleaved so each one advances at the same rate; "
-         "a lab never comes before the labs it builds on. Do them in order, one a day.", "",
+         "a lab never comes before the labs it builds on. Do them in order, one a day. Labs added later to fill AI and "
+         "middle-layer gaps are listed after the original set.", "",
          "| Week | Day | Lab | Title | Track | Robot use | Minutes |", "|---|---|---|---|---|---|---|"]
     s += [f"| {l['week']} | {l['day']} | [{l['id']}]({colab(l['path'])}) | {l['title']} | {l['track']} | {l['robot_use']} | {l['minutes']} |" for l in order]
     (ROOT / "SCHEDULE.md").write_text("\n".join(s) + "\n")
 
     c = ["# Curriculum coverage", "",
-         "Every concept from the Skill Hub tab of the prep sheet (plus the added ROS 2 track) and the lab that teaches it.", "",
+         "Every concept from the Skill Hub tab of the prep sheet (plus the ROS 2 track and the gap-fill concepts) and the lab that teaches it.", "",
          "| Concept | Skill Hub layer | Math or Concept | Lab |", "|---|---|---|---|"]
     c += [f"| {r['term']} | {r['layer']} | {r['tag']} | {', '.join(covered.get(r['term'], [])) or '**missing**'} |" for r in concepts]
     (ROOT / "CURRICULUM.md").write_text("\n".join(c) + "\n")

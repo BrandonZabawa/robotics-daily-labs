@@ -16,7 +16,7 @@ How this repository maps to the 26-week robotics preparation plan (workbook: Rob
 
 | Folder | Plan rows | Workbook ID | Folder ID | Contents |
 |---|---|---|---|---|
-| `labs/` | 60 daily labs (58.8 hours), the guided pass before each sprint lab | C01 to X04 | unchanged | graded Colab notebooks |
+| `labs/` | 73 daily labs (72.4 hours; the last 13 fill AI and middle-layer gaps), the guided pass before each sprint lab | C01 to X04 | unchanged | graded Colab notebooks |
 | `sprint/` | Section 3 AI and middle-layer labs | S1 to S20 | S01 to S20 | spec and stubs; you build from scratch (S04 has Python and C++ skeletons) |
 | `embedded/` | Section 2 embedded mini projects (RoboCloud Hub phase 2 embedded lessons plus deeper material) | E1 to E21 | EMB01 to EMB21 | spec only |
 | `capstones/` | Section 1 robot projects | R1 to R14 | CAP01 to CAP14 | spec only |
