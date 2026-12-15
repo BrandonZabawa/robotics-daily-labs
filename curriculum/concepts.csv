@@ -231,3 +231,31 @@ rclcpp node built with colcon,ROS 2,Concept,Added (ROS 2 track)
 Custom interfaces (msg and srv),ROS 2,Concept,Added (ROS 2 track)
 rosbag2 recording and analysis,ROS 2,Concept,Added (ROS 2 track)
 DDS discovery and domain ID,ROS 2,Concept,Added (ROS 2 track)
+Voxel downsampling of point clouds,Perception,Concept,Gap fill
+RANSAC plane fitting,Perception,Math,Gap fill
+Euclidean clustering,Perception,Concept,Gap fill
+Iterative closest point scan matching,Perception,Math,Gap fill
+Costmap inflation,ROS 2,Math,Gap fill
+Local trajectory rollout and scoring,ROS 2,Concept,Gap fill
+Planning scene and collision checking,ROS 2,Concept,Gap fill
+Joint trajectory time parameterization,ROS 2,Math,Gap fill
+Backpropagation and gradient descent,Learning,Math,Gap fill
+Convolutional networks,Learning,Concept,Gap fill
+Validation split and early stopping,Learning,Concept,Gap fill
+Intersection over union and non-maximum suppression,Learning,Math,Gap fill
+Average precision,Learning,Math,Gap fill
+Segmentation overlap metrics,Learning,Math,Gap fill
+Image-based visual servoing,Perception,Math,Gap fill
+Confidence intervals for success rates,Learning,Math,Gap fill
+Paired policy comparison and trial counts,Learning,Math,Gap fill
+Attention and transformers,Learning,Math,Gap fill
+Denoising diffusion,Learning,Math,Gap fill
+Policy gradient and proximal policy optimization,Learning,Math,Gap fill
+Generalized advantage estimation,Learning,Math,Gap fill
+Vision-language-action models and action tokenization,Learning,Concept,Gap fill
+World models and sampling-based model predictive control,Learning,Math,Gap fill
+Whole-body control of a mobile manipulator,Learning,Math,Gap fill
+Residual policy learning,Learning,Concept,Gap fill
+Conditional variational autoencoder for action chunking,Learning,Math,Gap fill
+Soft actor-critic and truncated quantile critics,Learning,Math,Gap fill
+Experience replay and target networks,Learning,Concept,Gap fill
