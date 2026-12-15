@@ -4,8 +4,12 @@
 |---|---|
 | Plan week | 1 |
 | Language | C++17 or Python 3 |
-| Runs on | Real rover and arm, team hardware |
-| Done when | One feature owned end to end, with a demo video and a measured result. Set your own hours per week |
+| Runs on | Gazebo simulation on my own branch first; real rover and arm later |
+| Done when | Assigned Nav2 bug fixed with logged evidence, then behavior cloning and DAgger scored against the Nav2 baseline, with a demo video |
+
+## Deliverables
+
+The full checklist is in [DELIVERABLES.md](DELIVERABLES.md).
 
 ## Rules
 
