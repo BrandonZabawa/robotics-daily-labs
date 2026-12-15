@@ -81,3 +81,4 @@ Obstacle table columns: obstacle, height, on map, on costmap, goal distance, res
 - [ ] N-17 arm in the robot model (MoveIt 2 integration)
 - [ ] N-18 `twist_mux`
 - [ ] N-19 Jetson compute budget
+- [ ] Consider: GPS waypoint navigation (latitude and longitude to Nav2 goals in meters, fused with odometry and the inertial measurement unit; builds on N-07). Ask the captain who owns GPS first
