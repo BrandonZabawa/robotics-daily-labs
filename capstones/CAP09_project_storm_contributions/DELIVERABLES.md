@@ -2,7 +2,8 @@
 
 - Team repository: `RoboticsClubatUCF/Project-STORM`, team branch `tt/navigation-refactor`
 - Arm: `src/storm_arm` on team branch `sv/robotic-arm` (3 joints, one commit on top of the navigation branch). `devsamuelv/ros-jazzy-moveit2` is the separate SO-101 version, for reference
-- Window: Tuesday December 15, 2026 to Monday January 11, 2027 (1 week navigation, 3 weeks rover and arm)
+- Window: Tuesday December 15, 2026 to Monday January 11, 2027 (1 week navigation, 1 week DAgger training pipeline, 2 weeks rover and arm)
+- Promised to my teammate by December 28: navigation fixes and the DAgger training pipeline
 - Goal (Mark 0, simulation only): the rover drives to a goal, stops, and the arm moves to a preset pose
 
 ## Rules
@@ -22,18 +23,27 @@
 - [ ] Check N-09 and N-10
 - [ ] Send the summary to the captain
 
-## Week 2 (December 22 to 28): first rover and arm run (promised to my teammate)
+## Week 2 (December 22 to 28): DAgger training pipeline (promised to my teammate)
+Nav2 is the teacher, so it has to work first: the student copies its mistakes.
+- [ ] Check whether Storm already has a teacher and student loop
+- [ ] Decide what the student drives (suggested: only the final approach)
+- [ ] Run simulations headless from one script with fixed seeds, split into training and held-out maps
+- [ ] Time one run and set the number of runs per round from that
+- [ ] Record the Nav2 baseline: success rate, time to goal, path length, collisions
+- [ ] Put the student behind `collision_monitor` (see N-10)
+- [ ] Log observation and command pairs from Nav2, then train a behavior cloning student
+- [ ] DAgger rounds 1 to 3: student drives, Nav2 labels, retrain, score
+- [ ] Compare behavior cloning, DAgger and Nav2 on the held-out maps
+
+## Weeks 3 and 4 (December 29 to January 11): rover and arm
 - [ ] Bring `src/storm_arm` into my branch; its own demo launches and plans
 - [ ] Confirm with the captain that this 3-joint arm is the one to use
 - [ ] Mount the arm on the rover model and check the transform tree
 - [ ] Give the arm links mass and inertia (none are defined now)
 - [ ] Run the arm in Gazebo instead of mock hardware, under one controller manager
 - [ ] Point MoveIt at the combined model; the arm does not plan through the rover body
-- [ ] Sequence by hand: drive, stop, arm to preset pose
-
-## Weeks 3 and 4 (December 29 to January 11): make it repeatable
-- [ ] One launch command starts rover and arm
-- [ ] One script runs drive, stop, arm pose without manual steps
+- [ ] Sequence by hand (by January 4): drive, stop, arm to preset pose
+- [ ] One launch command and one script run the whole sequence
 - [ ] Arm stays folded while driving; no drive commands while the arm moves
 - [ ] At least 8 of 10 runs succeed
 - [ ] Write down known problems, record a demo clip and send it to the captain
@@ -69,12 +79,10 @@ Week 1 covers N-09 and N-10. Later batch order: N-13, then N-05 to N-07, then N-
 Obstacle table columns: obstacle, height, on map, on costmap, goal distance, result, time, log line before result.
 
 ## Later (not in this window)
-- [ ] Full metrics harness: path length, recoveries, position and heading error, training and held-out maps
-- [ ] Teacher and student: behavior cloning, then DAgger rounds 1 to 3 against Nav2
-- [ ] Open decision: does the student drive long range, or only the final approach and arm?
+- [ ] Fuller metrics: recoveries, position and heading error, localization error
 - [ ] Remaining findings N-01 to N-08 and N-11 to N-15
 - [ ] Compare DWB, MPPI and the learned policy on the same seeds, with domain randomization
-- [ ] Action Chunking with Transformers; Diffusion Policy only with lead approval
+- [ ] Next version: try Action Chunking with Transformers and Diffusion Policy against the DAgger student on the same seeds (Diffusion Policy needs lead approval)
 - [ ] Deploy behind an off-by-default flag, shadow mode first, then staged real-robot rollout
 - [ ] N-16 full mission sequencer (weeks 3 and 4 only build a simple script)
 - [ ] N-18 `twist_mux`
