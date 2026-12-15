@@ -16,7 +16,7 @@ How this repository maps to the 26-week robotics preparation plan (workbook: Rob
 
 | Folder | Plan rows | Workbook ID | Folder ID | Contents |
 |---|---|---|---|---|
-| `labs/` | 76 daily labs (76.0 hours; the last 16 fill AI and middle-layer gaps), the guided pass before each sprint lab | C01 to X04 | unchanged | graded Colab notebooks |
+| `labs/` | 78 daily labs (78.0 hours; 16 fill AI and middle-layer gaps, and M05 and M06 were restored on Dec 14), the guided pass before each sprint lab | C01 to X04 | unchanged | graded Colab notebooks |
 | `sprint/` | Section 3 AI and middle-layer labs | S1 to S20 | S01 to S20 | spec and stubs; you build from scratch (S04 has Python and C++ skeletons) |
 | `embedded/` | Section 2 embedded mini projects (RoboCloud Hub phase 2 embedded lessons plus deeper material) | E1 to E21 | EMB01 to EMB21 | spec only |
 | `capstones/` | Section 1 robot projects | R1 to R14 | CAP01 to CAP14 | spec only |
@@ -63,6 +63,6 @@ Known gaps: no daily lab covers diffusion policy, ACT, vision-language-action mo
 
 ## Cut daily labs (kept in git history, not in the plan)
 
-17 daily labs were removed on Dec 9, 2026 because they sit outside the robotics interview prep: D05 (I3C), D09 (CANopen), D10 (J1939 and diagnostics), D11 (Modbus), D13 (robot Ethernet), M05 (motion profiles), M06 (axis supervision), R06 (Yocto II), R07 (multicore Linux), R08 (heterogeneous cores), R09 (power and partitioning), RS02 (MISRA C and traceability), RS05 (self-tests), H01 (temperature measurement), H03 (clock trees), X03 (GPU execution model), MAP01 (bus and compute selection maps). Their notebooks, graders and answer keys are in the commit before the trim. Restore one with `git checkout <commit> -- <path>`.
+17 daily labs were removed on Dec 9, 2026 because they sit outside the robotics interview prep: D05 (I3C), D09 (CANopen), D10 (J1939 and diagnostics), D11 (Modbus), D13 (robot Ethernet), M05 (motion profiles), M06 (axis supervision), R06 (Yocto II), R07 (multicore Linux), R08 (heterogeneous cores), R09 (power and partitioning), RS02 (MISRA C and traceability), RS05 (self-tests), H01 (temperature measurement), H03 (clock trees), X03 (GPU execution model), MAP01 (bus and compute selection maps). Their notebooks, graders and answer keys are in the commit before the trim. Restore one with `git checkout <commit> -- <path>`. M05 and M06 were restored on Dec 14, 2026, so 15 remain removed.
 
 Concept coverage is now 167 of the 232 Skill Hub concepts; the list of uncovered ones is in CURRICULUM.md. That is intended: the plan targets the robotics interview material, not every concept.

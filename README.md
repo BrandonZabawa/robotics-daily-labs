@@ -1,6 +1,6 @@
 # Robotics daily labs
 
-76 small daily labs. The first 60 cover the robotics-relevant concepts of the Skill Hub of the robotics prep sheet (167 of its 232 concepts; the rest were cut on purpose, see PLAN.md) plus a ROS 2 track; 16 more fill AI and middle-layer gaps (point clouds, scan matching, neural networks, diffusion, evaluation statistics and others). Each lab is a Google Colab notebook:
+78 small daily labs. The first 60 cover the robotics-relevant concepts of the Skill Hub of the robotics prep sheet (167 of its 232 concepts; the rest were cut on purpose, see PLAN.md) plus a ROS 2 track; 16 more fill AI and middle-layer gaps (point clouds, scan matching, neural networks, diffusion, evaluation statistics and others), and 2 motion control labs (M05, M06) were restored on Dec 14. Each lab is a Google Colab notebook:
 
 | Part | What it is |
 |---|---|

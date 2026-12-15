@@ -131,15 +131,15 @@ Every concept from the Skill Hub tab of the prep sheet (plus the ROS 2 track and
 | Discretizing a first-order filter | Control and motion | Math | M03 |
 | Step response metrics | Control and motion | Math | M03 |
 | First-order plus dead-time model | Control and motion | Math | M04 |
-| Trapezoidal motion profile | Control and motion | Math | **missing** |
-| Stepper acceleration ramp | Control and motion | Math | **missing** |
-| Digital differential analyzer | Control and motion | Math | **missing** |
-| Following error and homing | Control and motion | Concept | **missing** |
-| Current-based collision detection | Control and motion | Math | **missing** |
+| Trapezoidal motion profile | Control and motion | Math | M05 |
+| Stepper acceleration ramp | Control and motion | Math | M05 |
+| Digital differential analyzer | Control and motion | Math | M05 |
+| Following error and homing | Control and motion | Concept | M06 |
+| Current-based collision detection | Control and motion | Math | M06 |
 | Clarke and Park transforms | Control and motion | Math | M07 |
 | Field-oriented control | Control and motion | Concept | M07 |
 | Space vector modulation and back-EMF | Control and motion | Concept | M07 |
-| Dead-man switch and velocity limiting | Control and motion | Concept | **missing** |
+| Dead-man switch and velocity limiting | Control and motion | Concept | M06 |
 | Two-way time transfer | Estimation and perception | Math | **missing** |
 | Homogeneous transform | Estimation and perception | Math | E01 |
 | Quaternion and Euler angles | Estimation and perception | Math | E01 |

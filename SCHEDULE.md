@@ -1,6 +1,6 @@
 # Schedule
 
-76 labs, 5 a week. Tracks are interleaved so each one advances at the same rate; a lab never comes before the labs it builds on. Do them in order, one a day. Labs added later to fill AI and middle-layer gaps are listed after the original set.
+78 labs, 5 a week. Tracks are interleaved so each one advances at the same rate; a lab never comes before the labs it builds on. Do them in order, one a day. Labs added later to fill AI and middle-layer gaps are listed after the original set.
 
 | Week | Day | Lab | Title | Track | Robot use | Minutes |
 |---|---|---|---|---|---|---|
@@ -80,3 +80,5 @@
 | 15 | 4 | [P16](https://colab.research.google.com/github/BrandonZabawa/robotics-daily-labs/blob/main/labs/09_planning_learning/P16_off_policy_actor_critics_sac_and_tqc.ipynb) | Off-policy actor-critics: Soft Actor-Critic and Truncated Quantile Critics | Planning and learning | Motion planning, imitation and reinforcement learning | 75 |
 | 15 | 5 | [P12](https://colab.research.google.com/github/BrandonZabawa/robotics-daily-labs/blob/main/labs/09_planning_learning/P12_vision_language_action_models_and_action_tokens.ipynb) | Vision-language-action models: action tokens and language conditioning | Planning and learning | Motion planning, imitation and reinforcement learning | 65 |
 | 16 | 1 | [P13](https://colab.research.google.com/github/BrandonZabawa/robotics-daily-labs/blob/main/labs/09_planning_learning/P13_world_models_and_model_predictive_planning.ipynb) | World models: learn the dynamics, then plan with them | Planning and learning | Motion planning, imitation and reinforcement learning | 60 |
+| 16 | 2 | [M05](https://colab.research.google.com/github/BrandonZabawa/robotics-daily-labs/blob/main/labs/04_control_motion/M05_motion_profiles_trapezoids_stepper_ramps_and_dda.ipynb) | Motion profiles - trapezoids, stepper ramps and DDA | Control and motion | Joint, current and trajectory control | 60 |
+| 16 | 3 | [M06](https://colab.research.google.com/github/BrandonZabawa/robotics-daily-labs/blob/main/labs/04_control_motion/M06_axis_supervision_following_error_collision_dead_.ipynb) | Axis supervision - following error, collision, dead-man and homing | Control and motion | Joint, current and trajectory control | 60 |
