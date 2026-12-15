@@ -1,44 +1,43 @@
-# Project Storm navigation deliverables
+# Project Storm navigation and arm deliverables
 
 - Team repository: `RoboticsClubatUCF/Project-STORM`, team branch `tt/navigation-refactor`
-- Sprint: Monday December 14, 2026 to Friday January 1, 2027
-- Source: my preparation recap and 3-week schedule (December 9, 2026)
+- Arm: `src/storm_arm` on team branch `sv/robotic-arm` (3 joints, one commit on top of the navigation branch). `devsamuelv/ros-jazzy-moveit2` is the separate SO-101 version, for reference
+- Window: Tuesday December 15, 2026 to Monday January 11, 2027 (1 week navigation, 3 weeks rover and arm)
+- Goal (Mark 0, simulation only): the rover drives to a goal, stops, and the arm moves to a preset pose
 
 ## Rules
 - I write the diagnostic tests (in `devscripts/personal/`) and the fix, on my own branch.
 - No pushes, merges or pull requests to the team repository unless I say so.
 - Evidence means a repeatable command and its output, a screenshot, a log line or a measured number.
 
-## Week 1 (December 14 to 18): diagnose the assigned Nav2 bug
+## Week 1 (December 15 to 21): fix the main Nav2 issues
 - [ ] Make my own branch from the team branch and open the Jazzy devcontainer
 - [ ] Reread the assigned issue; write expected versus observed behavior
 - [ ] Reproduce in Gazebo Harmonic with one fixed goal, at least 2 of 3 tries
-- [ ] Record the exact steps and what Nav2 logs
 - [ ] List candidate causes and what a test for each should check
 - [ ] Write and run my tests, with `truth_pose` on and off
-- [ ] Log cause, check and result, then bring the write-up for review
+- [ ] Day 4 checkpoint (Friday December 18): one cause named, or ask for review
+- [ ] Make the smallest fix on my branch and keep the test as a regression test
+- [ ] Record before and after on a fixed goal set: success rate, time to goal, collisions
+- [ ] Check N-09 and N-10
+- [ ] Send the summary to the captain
 
-## Week 2 (December 21 to 25): fix and measure
-- [ ] Narrow to one cause and write why the others are ruled out
-- [ ] Make the smallest fix on my branch
-- [ ] Rerun my test, one unrelated test and the fixed goal set
-- [ ] Keep the test as a regression test
-- [ ] Build the metrics harness: success rate, time to goal, path length, recoveries, collisions, final position and heading error, localization error
-- [ ] Fixed scenarios and seeds with `truth_pose:=false`, split into training and held-out maps
-- [ ] Record the Nav2 baseline
+## Week 2 (December 22 to 28): first rover and arm run (promised to my teammate)
+- [ ] Bring `src/storm_arm` into my branch; its own demo launches and plans
+- [ ] Confirm with the captain that this 3-joint arm is the one to use
+- [ ] Mount the arm on the rover model and check the transform tree
+- [ ] Give the arm links mass and inertia (none are defined now)
+- [ ] Run the arm in Gazebo instead of mock hardware, under one controller manager
+- [ ] Point MoveIt at the combined model; the arm does not plan through the rover body
+- [ ] Sequence by hand: drive, stop, arm to preset pose
 
-## Week 3 (December 28 to January 1): teacher and student
-- [ ] Decide what the student drives (see "Open decision")
-- [ ] Check whether Storm already has a teacher-student loop
-- [ ] Put the student behind `collision_monitor` (the arena profile has none, see N-10)
-- [ ] Log observation and command pairs from Nav2 on the training maps
-- [ ] Train a behavior cloning student and score it on the held-out maps
-- [ ] DAgger rounds 1 to 3: student drives, Nav2 labels, retrain, score
-- [ ] Compare behavior cloning, DAgger and Nav2
-- [ ] Record a demo clip and write up the results
-
-## Open decision
-The schedule has the student learn driving from Nav2. Design version 2 keeps Nav2 for long-range driving and limits the learned policy to the final approach and arm.
+## Weeks 3 and 4 (December 29 to January 11): make it repeatable
+- [ ] One launch command starts rover and arm
+- [ ] One script runs drive, stop, arm pose without manual steps
+- [ ] Arm stays folded while driving; no drive commands while the arm moves
+- [ ] At least 8 of 10 runs succeed
+- [ ] Write down known problems, record a demo clip and send it to the captain
+- [ ] Stretch, only after 8 of 10: camera sees a target and the arm points at it
 
 ## Where I left off
 - [ ] U-shaped box run succeeded slowly; other obstacle runs aborted. Fill the obstacle table to find the pattern
@@ -65,20 +64,19 @@ The schedule has the student learn driving from Nav2. Design version 2 keeps Nav
 | [ ] | N-14 | Root Dockerfile and `deploy.sh` bugs | Ask the lead before changing |
 | [ ] | N-15 | Navigation tests only check settings values | List what is untested |
 
-Batch order: N-09, N-10, N-13, then N-05 to N-07, then N-01 to N-03, then N-08 and N-04.
+Week 1 covers N-09 and N-10. Later batch order: N-13, then N-05 to N-07, then N-01 to N-03, then N-08 and N-04.
 
 Obstacle table columns: obstacle, height, on map, on costmap, goal distance, result, time, log line before result.
 
-## Report
-- [ ] Summary table with likely causes
-- [ ] Send it to the captain; ask about priorities and deliberate settings
-
-## Later (not in this sprint)
+## Later (not in this window)
+- [ ] Full metrics harness: path length, recoveries, position and heading error, training and held-out maps
+- [ ] Teacher and student: behavior cloning, then DAgger rounds 1 to 3 against Nav2
+- [ ] Open decision: does the student drive long range, or only the final approach and arm?
+- [ ] Remaining findings N-01 to N-08 and N-11 to N-15
 - [ ] Compare DWB, MPPI and the learned policy on the same seeds, with domain randomization
 - [ ] Action Chunking with Transformers; Diffusion Policy only with lead approval
 - [ ] Deploy behind an off-by-default flag, shadow mode first, then staged real-robot rollout
-- [ ] N-16 mission sequencer
-- [ ] N-17 arm in the robot model (MoveIt 2 integration)
+- [ ] N-16 full mission sequencer (weeks 3 and 4 only build a simple script)
 - [ ] N-18 `twist_mux`
 - [ ] N-19 Jetson compute budget
-- [ ] Consider: GPS waypoint navigation (latitude and longitude to Nav2 goals in meters, fused with odometry and the inertial measurement unit; builds on N-07). Ask the captain who owns GPS first
+- [ ] Consider: GPS. `storm_mission` already plans GNSS waypoint missions (`docs/GNSS_WAYPOINTS.md`) but uses the simulator's true pose; fusing GNSS with the inertial measurement unit builds on N-07. Ask the captain who owns it first
