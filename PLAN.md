@@ -43,13 +43,13 @@ Do the daily labs first as the guided pass, then build the sprint lab from scrat
 | SLAM and navigation | E08, E09, P02 | S02, S12, S16 | CAP02 |
 | Manipulation and planning | P01, P03, ROS08 | S13 | CAP03, CAP04 |
 | Control | M03, M04, P04, ROS10 | S14 | |
-| Reinforcement and imitation learning | P05, P06 | S09, S20 | CAP05 |
-| Robot foundation models | P05, X01 to X04 | S15 | |
-| World models | none | none | CAP06 |
+| Reinforcement and imitation learning | P05, P06, P11, P16, P17 | S09, S20 | CAP05 |
+| Robot foundation models | P05, P09, P10, P12, P15, X01 to X04 | S15 | |
+| World models | P13 | none | CAP06 |
 | Testing, safety and deployment | RS06, RS07, ROS09 | S03, S10, S16, S17 | |
 | Neuromorphic and event cameras | none | none | skipped |
 
-Known gaps: no daily lab covers diffusion policy, ACT, vision-language-action models or world models (RoboCloud lessons and the capstones only). Neuromorphic vision is out of the plan.
+Known gaps: none left in the AI topics since P09 to P13 and P15 to P17 were added (diffusion policy P10, ACT P15, vision-language-action models P12, world models P13). Neuromorphic vision is out of the plan.
 
 ## Backburner
 

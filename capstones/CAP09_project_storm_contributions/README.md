@@ -5,7 +5,7 @@
 | Plan week | 1 |
 | Language | C++17 or Python 3 |
 | Runs on | Gazebo simulation on my own branch first; real rover and arm later |
-| Done when | Assigned Nav2 bug fixed with logged evidence, then behavior cloning and DAgger scored against the Nav2 baseline, with a demo video |
+| Done when | Assigned Nav2 bug fixed with before and after numbers, then rover and arm Mark 0 succeeding in at least 8 of 10 simulation runs, with a demo video. At 8 Storm hours a week: Phase 1 by January 20, 2027 and Mark 0 by February 24, 2027 at the latest (was January 18; see the Budget in DELIVERABLES.md) |
 
 ## Deliverables
 
