@@ -1,0 +1,109 @@
+project,weeks,stage,skill,on_sheet,what_i_do_with_it
+coach,1-2,Turn recorded matches into data,Dataset labeling and leak-free splits,no,Label frames from recorded matches; whole matches stay on one side of the split
+coach,1-2,Turn recorded matches into data,Validation split and early stopping,yes,Hold out full matches and stop training on their error
+coach,1-2,Turn recorded matches into data,Reading on-screen bars and text,no,Read health bars and the round timer; count wrong reads on held-out frames
+coach,1-2,Turn recorded matches into data,Test doubles and coverage,yes,Test the game adapter on fake frames and report test coverage
+coach,3-4,Find and follow both characters,Convolution,yes,The filters inside the character detector; check one layer by hand
+coach,3-4,Find and follow both characters,Backpropagation and gradient descent,yes,Train the detector and read its loss curves
+coach,3-4,Find and follow both characters,Convolutional networks,yes,"The detector itself, measured on held-out matches"
+coach,3-4,Find and follow both characters,Fine-tuning a pretrained detector (YOLO),no,Start from a pretrained detector and compare it with training from scratch
+coach,3-4,Find and follow both characters,Intersection over union and non-maximum suppression,yes,Match predicted boxes to labels and drop duplicates
+coach,3-4,Find and follow both characters,Average precision,yes,The detector score on held-out matches
+coach,3-4,Find and follow both characters,Kalman filter,yes,Predict each character through overlaps and missed detections
+coach,3-4,Find and follow both characters,Kalman gain,yes,Log how far the filter trusts each detection
+coach,3-4,Find and follow both characters,Process noise (Q) and measurement noise (R),yes,Tune both on one match and report tracking error on another
+coach,3-4,Find and follow both characters,Innovation,yes,Reject detections that land too far from the prediction
+coach,3-4,Find and follow both characters,Tracking two objects without swapping them,no,Count identity swaps per match
+coach,5-7,"Recognize hits, blocks and whiffs over time",Rules baseline and gradient boosted trees,no,The simple versions the network has to beat
+coach,5-7,"Recognize hits, blocks and whiffs over time",Attention and transformers,yes,A small transformer reads a window of frames and names the event
+coach,5-7,"Recognize hits, blocks and whiffs over time",Event detection with a frame tolerance,no,An event counts only when it lands within a few frames of the label
+coach,5-7,"Recognize hits, blocks and whiffs over time","Precision, recall and F1 score",no,Scored per event type on a match it never saw
+coach,5-7,"Recognize hits, blocks and whiffs over time",Paired policy comparison and trial counts,yes,Network against baseline on the same clips
+coach,8-9,Turn events into habits and advice,Clustering and sequence statistics,no,"Group repeated situations to find habits, such as the same answer to the same threat"
+coach,8-9,Turn events into habits and advice,Probability calibration,no,"When the coach says 80 percent sure, it is right about 80 percent of the time"
+coach,8-9,Turn events into habits and advice,Language model text tied to evidence,no,Every sentence of advice points to an event and a timestamp in the log
+coach,8-9,Turn events into habits and advice,Confidence intervals for success rates,yes,"Report how sure each habit rate is, given how often it happened"
+coach,10-12,"Second game, speed and report",Domain shift and few-label adaptation,no,Run the same pipeline on a second game and measure the drop
+coach,10-12,"Second game, speed and report","ONNX, TensorRT, TensorFlow Lite",yes,Export the detector to ONNX and run it from C++
+coach,10-12,"Second game, speed and report",Quantization,yes,Shrink the detector to 8-bit integers and measure the accuracy lost
+coach,10-12,"Second game, speed and report",Latency versus throughput,yes,Milliseconds per frame against frames per second
+coach,10-12,"Second game, speed and report",Ablation study and failure analysis,no,Remove one part at a time; sort the misses into causes
+mario,1-2,Make the game a repeatable test bench,Deterministic simulation and replay tests,no,Replay the same inputs twice and get the same Mario; go or no-go
+mario,1-2,Make the game a repeatable test bench,Connecting C++ and Python to a running game,no,"Step the game, read its state and copy its frames out"
+mario,1-2,Make the game a repeatable test bench,Demonstration logging,no,"Frame, game state and controller input saved for every step"
+mario,3-5,Copy a teacher from pixels,Teacher and student learning,no,The teacher reads the true position from game memory; the student sees only the screen
+mario,3-5,Copy a teacher from pixels,Behavior cloning,yes,Predict the controller input from the screen
+mario,3-5,Copy a teacher from pixels,Convolution,yes,The filters that read the game screen
+mario,3-5,Copy a teacher from pixels,Convolutional networks,yes,The screen encoder of the student
+mario,3-5,Copy a teacher from pixels,Backpropagation and gradient descent,yes,Train the student and watch for overfitting
+mario,3-5,Copy a teacher from pixels,Validation split and early stopping,yes,"Hold out whole demonstrations, not random frames"
+mario,3-5,Copy a teacher from pixels,Confidence intervals for success rates,yes,Star rate over 100 starts with its interval
+mario,6-7,Fix the drift,Compounding error,no,Plot distance from the route against time for the cloned student
+mario,6-7,Fix the drift,DAgger (dataset aggregation),no,The teacher labels the states the student wanders into; retrain; repeat
+mario,6-7,Fix the drift,Paired policy comparison and trial counts,yes,Before and after DAgger on the same 100 starts
+mario,8,Try a transformer,Attention and transformers,yes,The student looks at a history of frames
+mario,8,Try a transformer,"Action chunking transformer, diffusion policy",yes,Predict several inputs at once instead of one
+mario,8,Try a transformer,Ablation study and failure analysis,no,Frame history and chunk length changed one at a time
+mario,9-11,Work out where the camera is (Visual SLAM),Pinhole camera model,yes,The game's field of view gives the focal length
+mario,9-11,Work out where the camera is (Visual SLAM),Intrinsics and extrinsics,yes,"Camera matrix from the game settings, camera pose from the frames"
+mario,9-11,Work out where the camera is (Visual SLAM),Optical flow,yes,Follow points from frame to frame
+mario,9-11,Work out where the camera is (Visual SLAM),Feature matching and two-view geometry,no,"Camera motion from matched points, up to an unknown scale"
+mario,9-11,Work out where the camera is (Visual SLAM),Perspective-n-Point,yes,Camera pose from points already on the map
+mario,9-11,Work out where the camera is (Visual SLAM),Reprojection error,yes,The number that says whether the pose is right
+mario,9-11,Work out where the camera is (Visual SLAM),Homogeneous transform,yes,Chain camera poses into one path
+mario,9-11,Work out where the camera is (Visual SLAM),Quaternion and Euler angles,yes,Compare estimated and true camera rotation
+mario,9-11,Work out where the camera is (Visual SLAM),Simultaneous localization and mapping,yes,Build the map and the path together
+mario,9-11,Work out where the camera is (Visual SLAM),Loop closure,yes,Run a lap of a level and remove the drift when the start is seen again
+mario,9-11,Work out where the camera is (Visual SLAM),Trajectory error,no,Estimated path against the game's true camera path
+mario,12,Thin ROS 2 layer and final runs,ROS 2 nodes and topics,yes,"One node runs the game, one runs the student"
+mario,12,Thin ROS 2 layer and final runs,Custom interfaces (msg and srv),yes,A message for the game state
+mario,12,Thin ROS 2 layer and final runs,ROS 2 quality of service,yes,"Frames may drop, controller inputs may not"
+mario,12,Thin ROS 2 layer and final runs,ROS 2 launch files,yes,One command starts the demo
+mario,12,Thin ROS 2 layer and final runs,rosbag2 recording and analysis,yes,Record a run and measure the delay from screen to input
+gambit,1-2,Put the rover and arm in simulation,URDF and robot_state_publisher,yes,"One model of the rover, the arm and the camera mast"
+gambit,1-2,Put the rover and arm in simulation,tf2 transform tree,yes,Every frame from map to gripper
+gambit,1-2,Put the rover and arm in simulation,Homogeneous transform,yes,Board square to gripper pose
+gambit,1-2,Put the rover and arm in simulation,Quaternion and Euler angles,yes,Gripper orientation for side and top approaches
+gambit,1-2,Put the rover and arm in simulation,ROS 2 services and parameters,yes,Tune without rebuilding
+gambit,1-2,Put the rover and arm in simulation,ROS 2 launch files,yes,One command starts the simulation
+gambit,1-2,Put the rover and arm in simulation,rclcpp node built with colcon,yes,The arm and game nodes in C++
+gambit,1-2,Put the rover and arm in simulation,Continuous integration,no,Build and test on every push
+gambit,3-4,Read the board,Pinhole camera model,yes,Board squares to pixels and back
+gambit,3-4,Read the board,Intrinsics and extrinsics,yes,Calibrate the mast camera
+gambit,3-4,Read the board,Reprojection error,yes,Calibration quality in pixels
+gambit,3-4,Read the board,Perspective-n-Point,yes,Board pose from its corner markers
+gambit,3-4,Read the board,Homography,yes,Flatten the board into 64 squares
+gambit,3-4,Read the board,Sim-to-real gap and domain randomization,yes,"Random light and piece colors in training, tested on looks it never saw"
+gambit,3-4,Read the board,Chess rules as a filter,no,Reject any reading or move that is not legal
+gambit,5-7,Learn to grasp a piece (the graded part),Voxel downsampling of point clouds,yes,Thin the depth camera cloud
+gambit,5-7,Learn to grasp a piece (the graded part),RANSAC plane fitting,yes,Remove the board surface
+gambit,5-7,Learn to grasp a piece (the graded part),Euclidean clustering,yes,Separate one piece from its neighbors
+gambit,5-7,Learn to grasp a piece (the graded part),Grasp sampling and labeling,no,Try grasps in simulation and record which ones hold
+gambit,5-7,Learn to grasp a piece (the graded part),Hand-written and gradient boosted tree baselines,no,The two versions the network has to beat
+gambit,5-7,Learn to grasp a piece (the graded part),Convolutional networks,yes,Score each side or top grasp
+gambit,5-7,Learn to grasp a piece (the graded part),Backpropagation and gradient descent,yes,Train the grasp network
+gambit,5-7,Learn to grasp a piece (the graded part),Validation split and early stopping,yes,Hold out whole piece types
+gambit,5-7,Learn to grasp a piece (the graded part),Paired policy comparison and trial counts,yes,Network against both baselines on the same boards
+gambit,5-7,Learn to grasp a piece (the graded part),Confidence intervals for success rates,yes,"50 grasps with an interval, not only a percentage"
+gambit,8-9,Pick up and place properly,Forward and inverse kinematics,yes,Reach all 64 squares
+gambit,8-9,Pick up and place properly,Jacobian and singularities,yes,Measure how close each square puts the arm to a singular pose
+gambit,8-9,Pick up and place properly,Singularity,yes,Reject poses the arm cannot hold
+gambit,8-9,Pick up and place properly,Configuration space,yes,Plan in joint angles
+gambit,8-9,Pick up and place properly,"A*, RRT, probabilistic roadmap",yes,Compare two arm planners on time and success
+gambit,8-9,Pick up and place properly,Planning scene and collision checking,yes,Neighboring pieces are obstacles
+gambit,8-9,Pick up and place properly,Trajectory time scaling,yes,Slow down near other pieces
+gambit,8-9,Pick up and place properly,Joint trajectory time parameterization,yes,Velocity and acceleration limits checked on every path
+gambit,8-9,Pick up and place properly,ROS 2 actions,yes,Pick and place as a goal with feedback and cancel
+gambit,10-11,Drive up to the board,Occupancy grid,yes,The map of the room
+gambit,10-11,Drive up to the board,Configuration space and A* search,yes,The route to the board
+gambit,10-11,Drive up to the board,Costmap inflation,yes,How close the rover may stop to the table
+gambit,10-11,Drive up to the board,Local trajectory rollout and scoring,yes,Tune the final approach
+gambit,10-11,Drive up to the board,Particle filter,yes,Where the rover is on the map; position error on arrival
+gambit,10-11,Drive up to the board,Extended Kalman filter,yes,Fuse wheel and motion sensor data; drift with and without it
+gambit,10-11,Drive up to the board,Jacobian,yes,The matrices inside that filter
+gambit,10-11,Drive up to the board,Lifecycle (managed) nodes,yes,Navigation comes up in a known order
+gambit,10-11,Drive up to the board,Behavior tree,yes,"Drive, check arrival, read, pick, check, place, retry"
+gambit,12,Full runs and report,ROS 2 nodes and topics,yes,The whole system running together
+gambit,12,Full runs and report,rosbag2 recording and analysis,yes,Every counted run is recorded
+gambit,12,Full runs and report,Engine strength testing,no,"Legal play over 100 games, then wins against a random mover"
+gambit,12,Full runs and report,Ablation study and failure analysis,no,Sort every failed run into a cause

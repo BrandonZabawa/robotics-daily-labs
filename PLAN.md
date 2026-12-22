@@ -22,6 +22,8 @@ How this repository maps to the 26-week robotics preparation plan (workbook: Rob
 | `capstones/` | Section 1 robot projects | R1 to R14 | CAP01 to CAP14 | spec only |
 | `drills/` | 30 minute daily block of interview questions from the RoboCloud Hub lessons you are covering | none | none | log only |
 
+The spring class projects replace some capstones, so nothing is built twice. The list is in `CLASS_PROJECTS.md`.
+
 Folder IDs differ from workbook IDs on purpose: the daily labs already use the IDs E01 and R01 to R08, so the plan items use the prefixes `EMB` and `CAP`.
 
 ## Embedded coverage of the RoboCloud Hub embedded course
