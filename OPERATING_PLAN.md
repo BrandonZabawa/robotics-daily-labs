@@ -40,6 +40,8 @@ Class season, from Monday January 11 (provisional until the January 17 review):
 
 Lectures sit outside the window. Labs stop in class season, except a lab that a class project or Storm needs that week; it takes part of that window.
 
+Version without Project Storm (added December 21): Wednesday and Friday hold labs instead, in the order near the end of `CLASS_PROJECTS.md`, and all 78 labs finish before the projects do. What each choice does to the coverage of the prep sheet is in the same file. Choose at the January 17 review.
+
 ## One window
 
 | Time (default) | Step | Minutes | Deep |
